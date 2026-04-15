@@ -1,0 +1,3101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flash Lab — App Demo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0a0a0a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .demo-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #8B1A1A;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .demo-label::before {
+      content: '';
+      display: block;
+      width: 18px;
+      height: 1px;
+      background: #8B1A1A;
+    }
+
+    .demo-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: #eeecea;
+      margin-bottom: 6px;
+    }
+
+    .demo-sub {
+      font-size: 13px;
+      color: #525250;
+      margin-bottom: 48px;
+    }
+
+    /* iPhone shell */
+    .iphone {
+      position: relative;
+      width: 420px;
+      background: #141414;
+      border-radius: 54px;
+      padding: 16px;
+      border: 1.5px solid #282828;
+      box-shadow:
+        0 0 0 1px #0a0a0a,
+        0 40px 80px rgba(0,0,0,0.8),
+        inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    /* Side buttons */
+    .iphone::before {
+      content: '';
+      position: absolute;
+      left: -3px;
+      top: 110px;
+      width: 3px;
+      height: 34px;
+      background: #1e1e1e;
+      border-radius: 2px 0 0 2px;
+      box-shadow: 0 44px 0 #1e1e1e, 0 88px 0 #1e1e1e;
+    }
+
+    .iphone::after {
+      content: '';
+      position: absolute;
+      right: -3px;
+      top: 150px;
+      width: 3px;
+      height: 64px;
+      background: #1e1e1e;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Dynamic Island */
+    .dynamic-island {
+      width: 140px;
+      height: 36px;
+      background: #0a0a0a;
+      border-radius: 20px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #1a1a1a;
+    }
+
+    .di-cam {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #111;
+      border: 1px solid #222;
+    }
+
+    .di-face {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #111;
+      border: 1px solid #1a1a1a;
+    }
+
+    .screen-wrap {
+      border-radius: 40px;
+      overflow: hidden;
+      background: #060606;
+      position: relative;
+    }
+
+    .status-bar {
+      background: #060606;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 22px 6px;
+    }
+
+    .status-time {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: #eeecea;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .app-frame {
+      width: 100%;
+      height: 780px;
+      border: none;
+      display: block;
+      background: #060606;
+    }
+
+    .home-indicator {
+      background: #060606;
+      padding: 10px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .home-bar {
+      width: 120px;
+      height: 5px;
+      background: #2a2a2a;
+      border-radius: 3px;
+    }
+
+    .demo-note {
+      margin-top: 32px;
+      font-size: 11px;
+      color: #2a2a28;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-label">Live Demo</div>
+  <h1 class="demo-title">Flash<span style="color:#b02424">Lab</span></h1>
+  <p class="demo-sub">AI concept tool for tattoo artists</p>
+
+  <div class="iphone">
+    <div class="dynamic-island">
+      <div class="di-cam"></div>
+      <div class="di-face"></div>
+    </div>
+
+    <div class="screen-wrap">
+      <div class="status-bar">
+        <span class="status-time">9:41</span>
+        <div class="status-icons">
+          <svg width="16" height="11" viewBox="0 0 16 11" fill="#eeecea"><rect x="0" y="4" width="3" height="7" rx="1"/><rect x="4.5" y="2.5" width="3" height="8.5" rx="1"/><rect x="9" y="0.5" width="3" height="10.5" rx="1"/><rect x="13.5" y="3" width="2" height="8" rx="1" opacity="0.3"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="#eeecea"><path d="M7.5 2.5C9.8 2.5 11.9 3.5 13.3 5.1L14.5 3.8C12.8 1.9 10.3 0.7 7.5 0.7C4.7 0.7 2.2 1.9 0.5 3.8L1.7 5.1C3.1 3.5 5.2 2.5 7.5 2.5Z" opacity="0.3"/><path d="M7.5 5C9 5 10.4 5.6 11.4 6.7L12.6 5.4C11.3 4 9.5 3.2 7.5 3.2C5.5 3.2 3.7 4 2.4 5.4L3.6 6.7C4.6 5.6 6 5 7.5 5Z" opacity="0.6"/><circle cx="7.5" cy="9" r="1.5"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="#eeecea" stroke-opacity="0.35"/><rect x="2" y="2" width="14" height="8" rx="2" fill="#eeecea"/><path d="M23 4v4a2 2 0 0 0 0-4Z" fill="#eeecea" fill-opacity="0.4"/></svg>
+        </div>
+      </div>
+
+      <iframe
+        class="app-frame"
+        srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+  <meta charset=&quot;UTF-8&quot;>
+  <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, maximum-scale=1.0&quot;>
+  <title>Flash Lab</title>
+  <link href=&quot;https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+  <style>
+/* ── VARIABLES ── */
+:root {
+  --black:     #080808;
+  --surface:   #0d0d0d;
+  --card:      #111111;
+  --border:    #1c1c1c;
+  --border-hi: #272727;
+  --red:       #8B1A1A;
+  --red-hi:    #A52020;
+  --red-dim:   #5a1111;
+  --white:     #e8e8e4;
+  --grey:      #5a5a56;
+  --grey-hi:   #808078;
+  --cut: 10px;
+}
+
+/* ── RESET ── */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  background: var(--black);
+  color: var(--white);
+  font-family: &#39;Space Grotesk&#39;, &#39;DM Sans&#39;, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PAGES ── */
+.page { display: none; min-height: 100vh; padding-bottom: 80px; animation: fadeUp 0.25s ease both; }
+.page.active { display: block; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: sticky; top: 0; z-index: 200;
+  background: var(--black);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 20px; height: 56px;
+}
+
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-mark { width: 28px; height: 28px; flex-shrink: 0; }
+.logo-mark svg { width: 28px; height: 28px; }
+
+.logo-wordmark {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 16px;
+  letter-spacing: 5px; text-transform: uppercase; color: var(--white);
+}
+.logo-wordmark span { color: var(--red-hi); }
+
+.topbar-right { display: flex; align-items: center; gap: 16px; }
+.topbar-right-spacer { width: 60px; }
+
+.back-btn {
+  background: none; border: none; color: var(--grey-hi); cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 11px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; transition: color 0.15s;
+}
+.back-btn:hover { color: var(--white); }
+.back-btn svg { width: 16px; height: 16px; }
+
+.topbar-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 600;
+  font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--grey);
+}
+
+.icon-btn {
+  background: none; border: none; color: var(--grey); cursor: pointer;
+  padding: 4px; display: flex; align-items: center; transition: color 0.15s;
+}
+.icon-btn:hover { color: var(--white); }
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn.delete:hover { color: var(--red-hi); }
+
+/* ── BOTTOM NAV ── */
+.bottomnav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--surface); border-top: 1px solid var(--border);
+  display: flex; z-index: 200; padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-btn {
+  flex: 1; background: none; border: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 12px 0 10px; color: var(--grey);
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 9px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; transition: color 0.15s;
+}
+.nav-btn svg { width: 20px; height: 20px; }
+.nav-btn.active { color: var(--red-hi); }
+.nav-btn:hover { color: var(--white); }
+
+/* ── HOME HERO ── */
+.hero {
+  padding: 44px 24px 32px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: &#39;&#39;; position: absolute; top: -80px; right: -60px;
+  width: 280px; height: 280px;
+  background: radial-gradient(circle, rgba(139,26,26,0.14) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--red-hi); margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+}
+.hero-label::before { content: &#39;&#39;; display: block; width: 18px; height: 1px; background: var(--red-hi); }
+
+.hero-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700;
+  font-size: 48px; line-height: 0.95; letter-spacing: -2px; margin-bottom: 20px; position: relative; z-index: 1;
+}
+.hero-title .line2 { color: var(--grey); font-weight: 300; font-style: italic; letter-spacing: -1px; }
+
+.hero-desc { font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.8; max-width: 300px; position: relative; z-index: 1; }
+
+/* ── ACTION CARDS ── */
+.actions { padding: 8px 24px 0; display: flex; flex-direction: column; gap: 12px; }
+
+.action-card {
+  position: relative; cursor: pointer;
+  display: flex; align-items: stretch;
+  transition: transform 0.12s, opacity 0.12s; text-decoration: none;
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+}
+.action-card:active { transform: scale(0.985); }
+.action-card:hover { opacity: 0.9; }
+.action-card.primary { background: var(--red); border: 1px solid var(--red-hi); min-height: 90px; }
+.action-card.secondary { background: var(--card); border: 1px solid var(--border-hi); min-height: 90px; }
+
+.card-accent { width: 3px; background: rgba(0,0,0,0.2); flex-shrink: 0; }
+.action-card.secondary .card-accent { background: var(--red-dim); }
+
+.card-body { flex: 1; padding: 22px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-info { flex: 1; }
+.card-tag { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; opacity: 0.5; }
+.card-title { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.3px; margin-bottom: 4px; }
+.card-sub { font-size: 12px; font-weight: 400; opacity: 0.5; }
+
+.card-icon-wrap {
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; background: rgba(0,0,0,0.15);
+  clip-path: polygon(0% 0%, calc(100% - 6px) 0%, 100% 6px, 100% 100%, 0% 100%);
+}
+.card-icon-wrap svg { width: 18px; height: 18px; }
+
+/* ── DIVIDER ── */
+.section-divider { display: flex; align-items: center; gap: 14px; padding: 32px 24px 20px; }
+.div-line { flex: 1; height: 1px; background: var(--border); }
+.div-center { display: flex; align-items: center; gap: 5px; }
+.div-dot { width: 3px; height: 3px; background: var(--red); border-radius: 50%; }
+.div-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--grey); font-weight: 600; }
+
+/* ── RECENT SESSIONS ── */
+.section { padding: 0 24px; }
+.recent-list { display: flex; flex-direction: column; gap: 8px; }
+.recent-item {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 14px 16px; display: flex; align-items: center; gap: 14px;
+  cursor: pointer; transition: border-color 0.15s;
+  clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%);
+}
+.recent-item:hover { border-color: var(--border-hi); }
+.recent-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex-shrink: 0; opacity: 0.6; }
+.recent-info { flex: 1; min-width: 0; }
+.recent-type { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--red-hi); margin-bottom: 3px; font-weight: 600; }
+.recent-name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; letter-spacing: -0.2px; }
+.recent-meta { font-size: 11px; color: var(--grey); font-weight: 400; }
+.recent-arrow { color: var(--grey); flex-shrink: 0; }
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 36px 24px 28px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden;
+}
+.page-header::after {
+  content: &#39;&#39;; position: absolute; top: -60px; right: -40px; width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(139,26,26,0.12) 0%, transparent 65%); pointer-events: none;
+}
+.page-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--red-hi); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.page-eyebrow::before { content: &#39;&#39;; display: block; width: 14px; height: 1px; background: var(--red-hi); }
+.page-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 40px;
+  line-height: 0.95; letter-spacing: -2px; margin-bottom: 14px; position: relative; z-index: 1;
+}
+.page-desc { font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.75; position: relative; z-index: 1; }
+
+/* ── FORM ── */
+.form { padding: 28px 24px; display: flex; flex-direction: column; gap: 28px; }
+.field-group { display: flex; flex-direction: column; gap: 10px; }
+.field-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--grey-hi); display: flex; align-items: center; gap: 8px;
+}
+.required { color: var(--red-hi); font-size: 14px; line-height: 1; }
+
+textarea, input[type=&quot;text&quot;] {
+  width: 100%; background: var(--card); border: 1px solid var(--border-hi);
+  color: var(--white); font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-size: 14px; font-weight: 400; padding: 14px 16px; resize: none; outline: none;
+  transition: border-color 0.2s, background 0.2s; line-height: 1.65; -webkit-appearance: none;
+  clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%);
+  border-radius: 0;
+}
+textarea:focus, input[type=&quot;text&quot;]:focus { border-color: var(--red); background: #131313; }
+textarea::placeholder, input::placeholder { color: #333330; font-weight: 400; }
+
+.field-meta { display: flex; justify-content: space-between; align-items: center; }
+.field-hint { font-size: 11px; color: var(--grey); font-weight: 400; }
+.char-count { font-size: 11px; color: var(--grey); font-weight: 400; font-variant-numeric: tabular-nums; }
+
+/* ── TAGS ── */
+.tag-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag {
+  padding: 7px 13px; border: 1px solid var(--border-hi); font-size: 11px; font-weight: 500;
+  letter-spacing: 0.5px; cursor: pointer; color: var(--grey-hi); background: var(--card);
+  transition: all 0.15s; font-family: &#39;Space Grotesk&#39;, sans-serif; user-select: none;
+  clip-path: polygon(0% 0%, calc(100% - 6px) 0%, 100% 6px, 100% 100%, 0% 100%);
+}
+.tag:hover { border-color: #303030; color: var(--white); }
+.tag.active { border-color: var(--red); color: var(--white); background: rgba(139,26,26,0.18); }
+
+.form-divider { height: 1px; background: var(--border); margin: 0 -24px; }
+
+/* ── SUBMIT ── */
+.submit-area { padding: 0 24px 28px; }
+.submit-hint { font-size: 11px; font-weight: 400; color: var(--grey); text-align: center; margin-bottom: 14px; }
+.generate-btn {
+  width: 100%; background: var(--red); border: 1px solid var(--red-hi); color: var(--white);
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 4px;
+  text-transform: uppercase; padding: 18px; cursor: pointer;
+  transition: background 0.15s, transform 0.1s; display: flex; align-items: center; justify-content: center; gap: 10px;
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+}
+.generate-btn:hover { background: var(--red-hi); }
+.generate-btn:active { transform: scale(0.99); }
+.generate-btn svg { width: 16px; height: 16px; }
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  border: 1px dashed #252525; padding: 40px 20px; text-align: center;
+  cursor: pointer; transition: border-color 0.2s, background 0.2s;
+  position: relative; background: var(--card);
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+}
+.upload-zone:hover { border-color: var(--red-dim); background: #131313; }
+.upload-zone input[type=&quot;file&quot;] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; padding: 0; border: none; background: none; }
+.upload-icon { width: 40px; height: 40px; margin: 0 auto 14px; color: var(--grey); }
+.upload-icon svg { width: 40px; height: 40px; }
+.upload-title { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; color: var(--grey-hi); }
+.upload-sub { font-size: 11px; font-weight: 400; color: var(--grey); }
+
+.preview-wrap {
+  display: none; position: relative; overflow: hidden; border: 1px solid var(--border-hi);
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+}
+.preview-wrap img { width: 100%; max-height: 260px; object-fit: cover; display: block; }
+.preview-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 100%);
+  padding: 16px; display: flex; align-items: center; justify-content: space-between;
+}
+.preview-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey-hi); display: flex; align-items: center; gap: 6px; }
+.preview-label::before { content: &#39;&#39;; display: block; width: 6px; height: 6px; background: var(--red-hi); border-radius: 50%; }
+.remove-btn { background: none; border: 1px solid #303030; color: var(--grey); font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 10px; letter-spacing: 1px; padding: 5px 10px; cursor: pointer; transition: all 0.15s; }
+.remove-btn:hover { border-color: var(--red); color: var(--white); }
+
+/* ── RESULTS ── */
+.session-bar {
+  background: var(--card); border-bottom: 1px solid var(--border);
+  padding: 16px 24px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; cursor: pointer; transition: background 0.15s;
+}
+.session-bar:hover { background: #151515; }
+.session-info { flex: 1; min-width: 0; }
+.session-label { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--red-hi); margin-bottom: 4px; }
+.session-query { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.2px; }
+.session-meta { font-size: 11px; color: var(--grey); font-weight: 400; margin-top: 2px; }
+.edit-toggle { display: flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--grey); flex-shrink: 0; }
+.edit-toggle svg { width: 14px; height: 14px; transition: transform 0.2s; }
+.edit-toggle.open svg { transform: rotate(180deg); }
+
+.edit-panel {
+  display: none; background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 24px; flex-direction: column; gap: 16px; animation: slideDown 0.2s ease both;
+}
+.edit-panel.open { display: flex; }
+
+@keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+.edit-field-label { font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--grey-hi); margin-bottom: 6px; display: block; }
+textarea.edit-input {
+  width: 100%; background: var(--card); border: 1px solid var(--border-hi); color: var(--white);
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 13px; font-weight: 400;
+  padding: 12px 14px; resize: none; outline: none; line-height: 1.6; transition: border-color 0.2s;
+  clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%);
+}
+textarea.edit-input:focus { border-color: var(--red); }
+textarea.edit-input::placeholder { color: #333; }
+
+.regenerate-btn {
+  width: 100%; background: var(--red); border: 1px solid var(--red-hi); color: var(--white);
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 4px;
+  text-transform: uppercase; padding: 14px; cursor: pointer; transition: background 0.15s, transform 0.1s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%);
+}
+.regenerate-btn:hover { background: var(--red-hi); }
+.regenerate-btn:active { transform: scale(0.99); }
+.regenerate-btn svg { width: 15px; height: 15px; }
+
+.results-body { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+
+.result-section {
+  background: var(--card); border: 1px solid var(--border); overflow: hidden; transition: border-color 0.15s;
+  clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%);
+}
+.result-section.saved { border-color: var(--red-dim); }
+.result-section-header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.result-section-title { font-size: 9px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--red-hi); display: flex; align-items: center; gap: 8px; }
+.result-section-title::before { content: &#39;&#39;; display: block; width: 4px; height: 4px; background: var(--red); border-radius: 50%; }
+.section-save-btn { background: none; border: none; color: var(--grey); cursor: pointer; padding: 2px; transition: color 0.15s; display: flex; align-items: center; gap: 5px; font-size: 10px; letter-spacing: 1px; font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 500; }
+.section-save-btn:hover { color: var(--white); }
+.section-save-btn.saved { color: var(--red-hi); }
+.section-save-btn svg { width: 14px; height: 14px; }
+.result-section-body { padding: 20px 18px; }
+
+.element-card { border-bottom: 1px solid var(--border); padding: 18px 0; }
+.element-card:last-child { border-bottom: none; padding-bottom: 0; }
+.element-card:first-child { padding-top: 0; }
+.element-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.element-name { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.5px; line-height: 1; }
+.element-badges { display: flex; gap: 6px; flex-shrink: 0; }
+.badge { padding: 3px 8px; border: 1px solid var(--border-hi); font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey-hi); }
+.badge.primary-el { border-color: var(--red-dim); color: var(--red-hi); }
+.element-desc { font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.75; margin-bottom: 12px; }
+.element-specs { display: flex; flex-wrap: wrap; gap: 6px; }
+.spec { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 400; color: var(--grey); background: var(--surface); border: 1px solid var(--border); padding: 4px 10px; }
+.spec-dot { width: 3px; height: 3px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
+
+.comp-block { font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.8; }
+.comp-block p { margin-bottom: 14px; }
+.comp-block p:last-child { margin-bottom: 0; }
+.comp-block strong { color: var(--white); font-weight: 600; }
+
+.symbol-row { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+.symbol-row:last-child { border-bottom: none; padding-bottom: 0; }
+.symbol-row:first-child { padding-top: 0; }
+.symbol-name { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 600; font-size: 13px; letter-spacing: 0.5px; color: var(--white); min-width: 90px; flex-shrink: 0; }
+.symbol-meaning { font-size: 12px; font-weight: 400; color: var(--grey-hi); line-height: 1.7; }
+
+.save-all-btn { background: none; border: 1px solid var(--border-hi); color: var(--grey-hi); font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px; }
+.save-all-btn:hover { border-color: var(--red); color: var(--white); }
+.save-all-btn.saved { border-color: var(--red); color: var(--red-hi); }
+.save-all-btn svg { width: 13px; height: 13px; }
+
+/* ── LOADING ── */
+.loading-overlay { display: none; position: fixed; inset: 0; background: rgba(8,8,8,0.9); z-index: 300; flex-direction: column; align-items: center; justify-content: center; gap: 20px; }
+.loading-overlay.active { display: flex; }
+.spinner { width: 32px; height: 32px; border: 1.5px solid var(--border-hi); border-top-color: var(--red-hi); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--grey); }
+
+/* ── SAVED PAGE ── */
+.stats-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; border-bottom: 1px solid var(--border); }
+.stat { padding: 18px 0; text-align: center; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: none; }
+.stat-num { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 26px; color: var(--red-hi); letter-spacing: -1px; display: block; line-height: 1; margin-bottom: 5px; }
+.stat-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; color: var(--grey); text-transform: uppercase; }
+
+.filter-tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 24px; overflow-x: auto; scrollbar-width: none; }
+.filter-tabs::-webkit-scrollbar { display: none; }
+.filter-tab { background: none; border: none; border-bottom: 2px solid transparent; color: var(--grey); font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; padding: 14px 14px 12px; cursor: pointer; white-space: nowrap; transition: color 0.15s, border-color 0.15s; flex-shrink: 0; }
+.filter-tab:first-child { padding-left: 0; }
+.filter-tab.active { color: var(--white); border-bottom-color: var(--red); }
+.filter-tab:hover { color: var(--grey-hi); }
+
+.filter-btn { background: none; border: 1px solid var(--border-hi); color: var(--grey-hi); font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.15s; }
+.filter-btn:hover { border-color: #333; color: var(--white); }
+.filter-btn svg { width: 13px; height: 13px; }
+
+.saved-list { padding: 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+.saved-card { background: var(--card); border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: border-color 0.15s; clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%); }
+.saved-card:hover { border-color: var(--border-hi); }
+.saved-card-top { padding: 16px 18px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.saved-card-info { flex: 1; min-width: 0; }
+.saved-type { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--red-hi); margin-bottom: 5px; }
+.saved-title { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.saved-meta { font-size: 11px; font-weight: 400; color: var(--grey); display: flex; align-items: center; gap: 8px; }
+.meta-dot { width: 3px; height: 3px; background: var(--grey); border-radius: 50%; flex-shrink: 0; }
+.saved-card-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.saved-card-footer { padding: 10px 18px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.section-badge { font-size: 9px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); background: var(--surface); border: 1px solid var(--border); padding: 3px 8px; }
+.section-badge.highlight { border-color: var(--red-dim); color: var(--grey-hi); }
+
+.empty-state { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 80px 32px; text-align: center; gap: 16px; }
+.empty-icon { opacity: 0.1; margin-bottom: 4px; }
+.empty-icon svg { width: 48px; height: 48px; }
+.empty-title { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--grey); }
+.empty-desc { font-size: 13px; font-weight: 400; color: var(--grey); line-height: 1.7; max-width: 240px; }
+.empty-cta { background: var(--red); border: 1px solid var(--red-hi); color: var(--white); font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; padding: 12px 24px; cursor: pointer; margin-top: 8px; transition: background 0.15s; clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%); }
+.empty-cta:hover { background: var(--red-hi); }
+
+/* ── PROFILE ── */
+.profile-header { padding: 28px 24px 24px; border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
+.profile-header::after { content: &#39;&#39;; position: absolute; top: -60px; right: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(139,26,26,0.1) 0%, transparent 65%); pointer-events: none; }
+.avatar-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.avatar { width: 60px; height: 60px; background: var(--card); border: 1px solid var(--border-hi); display: flex; align-items: center; justify-content: center; font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 24px; color: var(--red-hi); flex-shrink: 0; position: relative; overflow: hidden; cursor: pointer; clip-path: polygon(0% 0%, calc(100% - 10px) 0%, 100% 10px, 100% 100%, 0% 100%); }
+.avatar-edit { position: absolute; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; }
+.avatar:hover .avatar-edit { display: flex; }
+.avatar-edit svg { width: 16px; height: 16px; color: var(--white); }
+.profile-info { flex: 1; }
+.profile-name { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.5px; line-height: 1; margin-bottom: 4px; }
+.profile-handle { font-size: 12px; font-weight: 400; color: var(--grey); margin-bottom: 8px; }
+.profile-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border: 1px solid var(--red-dim); font-size: 9px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--red-hi); }
+.badge-dot { width: 4px; height: 4px; background: var(--red-hi); border-radius: 50%; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.stat-box { background: var(--card); border: 1px solid var(--border); padding: 14px 12px; text-align: center; clip-path: polygon(0% 0%, calc(100% - 8px) 0%, 100% 8px, 100% 100%, 0% 100%); }
+.stat-box .stat-num { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 26px; color: var(--red-hi); letter-spacing: -1px; display: block; line-height: 1; margin-bottom: 4px; }
+.stat-box .stat-label { font-size: 9px; font-weight: 600; letter-spacing: 2px; color: var(--grey); text-transform: uppercase; }
+
+.section { padding: 20px 24px 0; }
+.section-title { font-size: 9px; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: var(--grey); margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.section-title::after { content: &#39;&#39;; flex: 1; height: 1px; background: var(--border); }
+
+.style-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.style-tag { padding: 7px 13px; border: 1px solid var(--border-hi); font-size: 11px; font-weight: 500; color: var(--grey-hi); background: var(--card); cursor: pointer; transition: all 0.15s; font-family: &#39;Space Grotesk&#39;, sans-serif; user-select: none; clip-path: polygon(0% 0%, calc(100% - 6px) 0%, 100% 6px, 100% 100%, 0% 100%); }
+.style-tag.active { border-color: var(--red); color: var(--white); background: rgba(139,26,26,0.18); }
+.style-tag:hover { border-color: #303030; color: var(--white); }
+
+.menu-list { display: flex; flex-direction: column; }
+.menu-row { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: opacity 0.15s; }
+.menu-row:last-child { border-bottom: none; }
+.menu-row:hover { opacity: 0.7; }
+.menu-row-left { display: flex; align-items: center; gap: 14px; }
+.menu-icon { width: 34px; height: 34px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; clip-path: polygon(0% 0%, calc(100% - 6px) 0%, 100% 6px, 100% 100%, 0% 100%); }
+.menu-icon svg { width: 15px; height: 15px; color: var(--grey-hi); }
+.menu-text { font-size: 14px; font-weight: 500; color: var(--white); margin-bottom: 2px; letter-spacing: -0.2px; }
+.menu-sub { font-size: 11px; font-weight: 400; color: var(--grey); }
+.menu-row-right { display: flex; align-items: center; gap: 8px; color: var(--grey); }
+.menu-row-right svg { width: 15px; height: 15px; }
+.menu-value { font-size: 12px; font-weight: 400; color: var(--grey); }
+.menu-row.danger .menu-text { color: var(--red-hi); }
+.menu-row.danger .menu-icon { border-color: var(--red-dim); }
+.menu-row.danger .menu-icon svg { color: var(--red-hi); }
+.settings-btn { background: none; border: none; color: var(--grey); cursor: pointer; padding: 4px; display: flex; align-items: center; transition: color 0.15s; }
+.settings-btn:hover { color: var(--white); }
+.settings-btn svg { width: 20px; height: 20px; }
+
+.version-note { padding: 20px; text-align: center; font-size: 10px; font-weight: 400; color: #282828; letter-spacing: 1px; }
+
+/* ── MISC ── */
+.page-end { height: 90px; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── OPTIONAL LABEL ── */
+.optional-label {
+  color: var(--grey); font-size: 9px; letter-spacing: 1px;
+  text-transform: none; font-weight: 300;
+}
+
+/* ── RESULTS — DIRECTION BLOCKS ── */
+.results-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 0; }
+.directions-container { display: flex; flex-direction: column; gap: 16px; }
+
+.direction-block {
+  background: var(--card); border: 1px solid var(--border);
+  overflow: hidden;
+  clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%);
+}
+
+.direction-header {
+  padding: 16px 18px;
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.direction-label-wrap { display: flex; flex-direction: column; gap: 4px; }
+
+.direction-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--red-hi);
+}
+
+.direction-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 17px; letter-spacing: -0.3px; line-height: 1.1;
+  color: var(--white);
+}
+
+.save-concept-btn {
+  background: none; border: 1px solid var(--border-hi); color: var(--grey-hi);
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 7px 12px;
+  cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 6px;
+  white-space: nowrap; flex-shrink: 0;
+  clip-path: polygon(0% 0%, calc(100% - 8px) 0%, 100% 8px, 100% 100%, 0% 100%);
+}
+.save-concept-btn:hover { border-color: var(--red); color: var(--white); }
+.save-concept-btn.saved { border-color: var(--red); color: var(--red-hi); }
+.save-concept-btn svg { width: 13px; height: 13px; }
+
+.direction-summary {
+  padding: 16px 18px;
+  font-size: 13px; font-weight: 400; color: var(--grey-hi);
+  line-height: 1.8; border-bottom: 1px solid var(--border);
+}
+
+.direction-section { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+.direction-section:last-child { border-bottom: none; }
+
+.direction-section-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--grey); margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.direction-section-label::before {
+  content: &#39;&#39;; display: block; width: 3px; height: 3px;
+  background: var(--red); border-radius: 50%;
+}
+
+.direction-feeling { background: rgba(139,26,26,0.04); }
+
+.direction-body-text {
+  font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.8;
+}
+
+/* element cards inside directions — simpler */
+.element-card {
+  padding: 14px 0; border-bottom: 1px solid var(--border);
+}
+.element-card:first-child { padding-top: 0; }
+.element-card:last-child { border-bottom: none; padding-bottom: 0; }
+
+.element-header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; margin-bottom: 8px;
+}
+.element-name {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.3px;
+}
+.element-meaning {
+  font-size: 13px; font-weight: 400; color: var(--grey-hi);
+  line-height: 1.75; margin-bottom: 6px;
+}
+.element-visual {
+  font-size: 12px; font-weight: 400; color: var(--grey);
+  line-height: 1.65; font-style: italic;
+}
+
+/* ── ANALYSIS BLOCK (existing work) ── */
+.analysis-block {
+  background: var(--surface); border: 1px solid var(--border);
+  overflow: hidden;
+  clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%);
+}
+
+.analysis-header {
+  padding: 16px 18px; border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+
+.analysis-grid {
+  display: flex; flex-direction: column;
+}
+
+.analysis-item {
+  padding: 14px 18px; border-bottom: 1px solid var(--border);
+}
+.analysis-item:last-child { border-bottom: none; }
+
+.analysis-item-label {
+  font-size: 9px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--red-hi); margin-bottom: 6px;
+}
+
+.analysis-item-text {
+  font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.8;
+}
+
+/* ── SAVED PAGE — simplified ── */
+.saved-header {
+  padding: 28px 24px 16px;
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+
+.saved-header-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 32px; letter-spacing: -1px; color: var(--white);
+}
+
+.saved-count {
+  font-size: 11px; font-weight: 500; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--grey);
+}
+
+.saved-list { padding: 0 24px; display: flex; flex-direction: column; gap: 10px; }
+
+.saved-card {
+  background: var(--card); border: 1px solid var(--border);
+  cursor: pointer; transition: border-color 0.15s;
+  clip-path: polygon(0% 0%, calc(100% - 12px) 0%, 100% 12px, 100% 100%, 0% 100%);
+}
+.saved-card:hover { border-color: var(--border-hi); }
+
+.saved-card-top {
+  padding: 16px 18px; display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 12px;
+}
+.saved-card-info { flex: 1; min-width: 0; }
+.saved-type { font-size: 9px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--red-hi); margin-bottom: 5px; }
+.saved-title { font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; line-height: 1.2; margin-bottom: 3px; }
+.saved-direction-title { font-size: 12px; font-weight: 400; color: var(--grey-hi); margin-bottom: 6px; font-style: italic; }
+.saved-meta { font-size: 11px; font-weight: 400; color: var(--grey); display: flex; align-items: center; gap: 8px; }
+.meta-dot { width: 3px; height: 3px; background: var(--grey); border-radius: 50%; flex-shrink: 0; }
+.saved-card-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+/* ── SAVED DETAIL ── */
+.detail-header {
+  padding: 28px 24px 20px; border-bottom: 1px solid var(--border);
+}
+.detail-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 4px;
+  text-transform: uppercase; color: var(--red-hi); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.detail-eyebrow::before { content: &#39;&#39;; display: block; width: 14px; height: 1px; background: var(--red-hi); }
+.detail-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif; font-weight: 700; font-size: 32px;
+  letter-spacing: -1px; line-height: 1; margin-bottom: 8px; color: var(--white);
+}
+.detail-date { font-size: 11px; font-weight: 400; color: var(--grey); }
+
+#page-saved-detail .directions-container { padding: 20px 24px; }
+
+/* ── DELETE DETAIL BTN ── */
+.delete-detail-btn { color: var(--grey); }
+.delete-detail-btn:hover { color: var(--red-hi); }
+
+/* ── ONBOARDING ── */
+#page-onboarding { background: var(--black); min-height: 100vh; padding-bottom: 0; }
+
+.onboarding-wrap {
+  padding: 48px 24px 60px;
+  display: flex; flex-direction: column; gap: 36px;
+  max-width: 480px;
+}
+
+.ob-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+.ob-header { display: flex; flex-direction: column; gap: 12px; }
+
+.ob-title {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 40px; letter-spacing: -2px; line-height: 0.95;
+  color: var(--white);
+}
+
+.ob-desc { font-size: 14px; font-weight: 400; color: var(--grey-hi); line-height: 1.75; }
+
+.ob-section { display: flex; flex-direction: column; gap: 12px; }
+
+.ob-section-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--grey);
+  display: flex; align-items: center; gap: 10px;
+}
+.ob-section-label::after { content: &#39;&#39;; flex: 1; height: 1px; background: var(--border); }
+
+.ob-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.ob-tag {
+  padding: 9px 16px; border: 1px solid var(--border-hi);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+  cursor: pointer; color: var(--grey-hi); background: var(--card);
+  transition: all 0.15s; font-family: &#39;Space Grotesk&#39;, sans-serif;
+  user-select: none;
+  clip-path: polygon(0% 0%, calc(100% - 7px) 0%, 100% 7px, 100% 100%, 0% 100%);
+}
+.ob-tag:hover { border-color: #303030; color: var(--white); }
+.ob-tag.active { border-color: var(--red); color: var(--white); background: rgba(139,26,26,0.2); }
+
+.ob-cta {
+  width: 100%; background: var(--red); border: 1px solid var(--red-hi);
+  color: var(--white); font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700; font-size: 13px; letter-spacing: 4px; text-transform: uppercase;
+  padding: 18px; cursor: pointer; transition: background 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  clip-path: polygon(0% 0%, calc(100% - 14px) 0%, 100% 14px, 100% 100%, 0% 100%);
+  margin-top: 8px;
+}
+.ob-cta:hover { background: var(--red-hi); }
+.ob-cta svg { width: 16px; height: 16px; }
+
+/* ── TALKING POINTS ── */
+.direction-talking-points { background: rgba(139,26,26,0.04); }
+
+.talking-points-list { display: flex; flex-direction: column; gap: 10px; }
+
+.talking-point {
+  display: flex; align-items: flex-start; gap: 12px;
+}
+
+.talking-point-dot {
+  width: 4px; height: 4px; background: var(--red-hi); border-radius: 50%;
+  flex-shrink: 0; margin-top: 7px;
+}
+
+.talking-point-text {
+  font-size: 13px; font-weight: 400; color: var(--grey-hi); line-height: 1.75;
+}
+
+/* ── WHY THIS STYLE section ── */
+.direction-section .direction-section-label { margin-bottom: 10px; }
+
+/* ── SPLASH SCREEN ── */
+#page-splash {
+  padding-bottom: 0;
+  background: var(--black);
+}
+
+.splash-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+/* radial glow background */
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(139,26,26,0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(139,26,26,0.1) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+/* faint grid lines */
+.splash-bg::after {
+  content: &#39;&#39;;
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139,26,26,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,26,26,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.splash-content {
+  flex: 1;
+  padding: 56px 28px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.splash-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.splash-mark { flex-shrink: 0; }
+
+.splash-wordmark {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+.splash-wordmark span { color: var(--red-hi); }
+
+.splash-text { display: flex; flex-direction: column; gap: 20px; }
+
+.splash-headline {
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 0.92;
+  letter-spacing: -2.5px;
+  color: var(--white);
+  animation: fadeUp 0.6s ease both;
+}
+
+.splash-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--red-hi);
+}
+
+.splash-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--grey-hi);
+  line-height: 1.8;
+  max-width: 300px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.splash-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.splash-cta {
+  width: 100%;
+  background: var(--red);
+  border: 1px solid var(--red-hi);
+  color: var(--white);
+  font-family: &#39;Space Grotesk&#39;, sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 20px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  clip-path: polygon(0% 0%, calc(100% - 16px) 0%, 100% 16px, 100% 100%, 0% 100%);
+}
+.splash-cta:hover { background: var(--red-hi); }
+.splash-cta:active { transform: scale(0.99); }
+.splash-cta svg { width: 16px; height: 16px; }
+
+.splash-note {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--grey);
+  letter-spacing: 0.5px;
+}
+
+.splash-footer {
+  padding: 20px 28px;
+  border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.splash-footer-text {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #252522;
+}
+
+/* ════════════════════════════════════════
+   VISUAL OVERHAUL — texture, type, contrast
+   ════════════════════════════════════════ */
+
+/* ── GRAIN TEXTURE — SVG noise filter ── */
+body::before {
+  content: &#39;&#39;;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url(&quot;data:image/svg+xml,%3Csvg viewBox=&#39;0 0 256 256&#39; xmlns=&#39;http://www.w3.org/2000/svg&#39;%3E%3Cfilter id=&#39;noise&#39;%3E%3CfeTurbulence type=&#39;fractalNoise&#39; baseFrequency=&#39;0.9&#39; numOctaves=&#39;4&#39; stitchTiles=&#39;stitch&#39;/%3E%3C/filter%3E%3Crect width=&#39;100%25&#39; height=&#39;100%25&#39; filter=&#39;url(%23noise)&#39;/%3E%3C/svg%3E&quot;);
+  background-repeat: repeat;
+  background-size: 128px 128px;
+}
+
+/* ── DEEPER SURFACE CONTRAST ── */
+:root {
+  --black:     #060606;
+  --surface:   #0a0a0a;
+  --card:      #0f0f0f;
+  --border:    #191919;
+  --border-hi: #242424;
+  --red:       #8B1A1A;
+  --red-hi:    #b02424;
+  --red-dim:   #4a0f0f;
+  --red-glow:  rgba(139,26,26,0.25);
+  --white:     #eeecea;
+  --grey:      #525250;
+  --grey-hi:   #787872;
+}
+
+/* ── TOPBAR — vignette bottom edge ── */
+.topbar {
+  background: linear-gradient(180deg, #080808 0%, #060606 100%);
+  border-bottom: 1px solid #141414;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.6), 0 4px 20px rgba(0,0,0,0.4);
+}
+
+/* ── HERO — much bigger, more dramatic ── */
+.hero { padding: 52px 24px 40px; }
+
+.hero-title {
+  font-size: 64px;
+  letter-spacing: -3px;
+  line-height: 0.88;
+  margin-bottom: 24px;
+}
+
+.hero-title .line2 {
+  font-size: 58px;
+  letter-spacing: -2px;
+}
+
+.hero::after {
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(139,26,26,0.2) 0%, transparent 60%);
+  top: -100px; right: -80px;
+}
+
+/* ── ACTION CARDS — more depth ── */
+.action-card.primary {
+  background: linear-gradient(135deg, #9e1e1e 0%, #6b1414 60%, #4a0f0f 100%);
+  border: 1px solid #b02424;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 -1px 0 rgba(0,0,0,0.3),
+    0 4px 24px rgba(139,26,26,0.25),
+    0 1px 0 rgba(0,0,0,0.5);
+}
+
+.action-card.secondary {
+  background: linear-gradient(135deg, #141414 0%, #0e0e0e 100%);
+  border: 1px solid #1e1e1e;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.03),
+    0 2px 12px rgba(0,0,0,0.4);
+}
+
+.card-accent { width: 3px; background: rgba(0,0,0,0.25); }
+.action-card.secondary .card-accent {
+  background: linear-gradient(180deg, var(--red-hi) 0%, var(--red-dim) 100%);
+}
+
+.card-title { font-size: 19px; font-weight: 700; }
+
+.card-icon-wrap {
+  background: rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ── RECENT ITEMS — stronger separation ── */
+.recent-item {
+  background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+  border: 1px solid #171717;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.recent-item:hover {
+  border-color: #242424;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+.recent-type { color: #b02424; }
+
+/* ── PAGE HEADER — bigger title ── */
+.page-title {
+  font-size: 52px;
+  letter-spacing: -2.5px;
+}
+
+/* ── FORM FIELDS — more visible ── */
+textarea, input[type=&quot;text&quot;] {
+  background: #0c0c0c;
+  border: 1px solid #1e1e1e;
+  color: var(--white);
+}
+
+textarea:focus, input[type=&quot;text&quot;]:focus {
+  border-color: var(--red-hi);
+  background: #0e0e0e;
+  box-shadow: 0 0 0 1px rgba(139,26,26,0.15);
+}
+
+textarea::placeholder, input::placeholder { color: #2a2a28; }
+
+/* ── TAGS — stronger inactive state ── */
+.tag {
+  background: #0e0e0e;
+  border: 1px solid #1c1c1c;
+  color: #585854;
+}
+
+.tag.active {
+  border-color: var(--red-hi);
+  color: var(--white);
+  background: rgba(139,26,26,0.15);
+  box-shadow: inset 0 0 0 1px rgba(139,26,26,0.1);
+}
+
+/* ── GENERATE BUTTON — more impact ── */
+.generate-btn {
+  background: linear-gradient(135deg, #9e1e1e 0%, #6b1414 100%);
+  border: 1px solid #b02424;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 4px 20px rgba(139,26,26,0.3),
+    0 1px 0 rgba(0,0,0,0.5);
+  font-size: 12px;
+}
+
+.generate-btn:hover {
+  background: linear-gradient(135deg, #b02424 0%, #7a1818 100%);
+  box-shadow: 0 6px 28px rgba(139,26,26,0.4);
+}
+
+/* ── RESULT SECTIONS ── */
+.result-section {
+  background: #0e0e0e;
+  border: 1px solid #181818;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.direction-block {
+  background: #0e0e0e;
+  border: 1px solid #181818;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.direction-block:first-child {
+  border-top: 1px solid #242424;
+}
+
+.direction-header {
+  background: linear-gradient(180deg, #111 0%, #0e0e0e 100%);
+  border-bottom: 1px solid #161616;
+}
+
+.direction-feeling {
+  background: rgba(139,26,26,0.06);
+  border-top: 1px solid rgba(139,26,26,0.1);
+}
+
+.direction-talking-points {
+  background: rgba(139,26,26,0.05);
+  border-top: 1px solid rgba(139,26,26,0.08);
+}
+
+/* ── ANALYSIS BLOCK ── */
+.analysis-block {
+  background: #0a0a0a;
+  border: 1px solid #161616;
+}
+
+.analysis-header {
+  background: linear-gradient(180deg, #111 0%, #0a0a0a 100%);
+}
+
+/* ── SAVED CARDS ── */
+.saved-card {
+  background: linear-gradient(135deg, #111 0%, #0d0d0d 100%);
+  border: 1px solid #171717;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.saved-card:hover {
+  border-color: #222;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+/* ── BOTTOM NAV — more presence ── */
+.bottomnav {
+  background: rgba(6,6,6,0.95);
+  border-top: 1px solid #141414;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 -4px 24px rgba(0,0,0,0.6);
+}
+
+/* ── SESSION BAR ── */
+.session-bar {
+  background: linear-gradient(180deg, #111 0%, #0e0e0e 100%);
+  border-bottom: 1px solid #161616;
+}
+
+/* ── PROFILE STATS ── */
+.stat-box {
+  background: #0e0e0e;
+  border: 1px solid #181818;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+}
+
+/* ── SECTION TITLE ── */
+.section-title { color: #3a3a38; }
+.section-title::after { background: #121212; }
+
+/* ── MENU ROWS ── */
+.menu-icon {
+  background: #0e0e0e;
+  border: 1px solid #181818;
+}
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  background: #0c0c0c;
+  border: 1px dashed #1e1e1e;
+}
+
+.upload-zone:hover {
+  border-color: var(--red-dim);
+  background: #0e0e0e;
+}
+
+/* ── SPLASH UPGRADES ── */
+.splash-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(139,26,26,0.3) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 15% 85%, rgba(139,26,26,0.12) 0%, transparent 60%);
+}
+
+.splash-headline {
+  font-size: 58px;
+  letter-spacing: -3px;
+}
+
+.splash-cta {
+  background: linear-gradient(135deg, #9e1e1e 0%, #6b1414 100%);
+  border: 1px solid #b02424;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 6px 28px rgba(139,26,26,0.35);
+}
+
+.splash-cta:hover {
+  background: linear-gradient(135deg, #b02424 0%, #7a1818 100%);
+}
+
+/* ── ONBOARDING ── */
+.ob-cta {
+  background: linear-gradient(135deg, #9e1e1e 0%, #6b1414 100%);
+  border: 1px solid #b02424;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 4px 20px rgba(139,26,26,0.3);
+}
+
+/* ── FIELD LABELS — stronger ── */
+.field-label { color: #606060; }
+
+/* ── SECTION DIVIDER ── */
+.div-line { background: #141414; }
+
+/* ── ELEMENT CARDS ── */
+.element-card { border-bottom: 1px solid #141414; }
+
+/* ── SPEC TAGS ── */
+.spec {
+  background: #0a0a0a;
+  border: 1px solid #161616;
+}
+
+/* ── LOADING OVERLAY ── */
+.loading-overlay { background: rgba(6,6,6,0.95); backdrop-filter: blur(8px); }
+
+/* ── EDIT PANEL ── */
+.edit-panel {
+  background: #080808;
+  border-bottom: 1px solid #141414;
+}
+
+/* ════════════════════════════════════════
+   MOTION KEYFRAMES
+   ════════════════════════════════════════ */
+
+/* Ink blot ripple */
+@keyframes inkBlot {
+  0% {
+    width: 0; height: 0;
+    opacity: 0.5;
+    border-radius: 40% 60% 55% 45% / 45% 55% 60% 40%;
+  }
+  40% {
+    border-radius: 55% 45% 40% 60% / 60% 40% 55% 45%;
+    opacity: 0.3;
+  }
+  100% {
+    width: 280px; height: 280px;
+    opacity: 0;
+    border-radius: 50% 50% 45% 55% / 55% 45% 50% 50%;
+  }
+}
+
+/* Card sketch overshoot land */
+@keyframes sketchLand {
+  0%   { opacity: 0; transform: translateY(14px) rotate(-0.4deg); }
+  55%  { opacity: 1; transform: translateY(-4px) rotate(0.2deg); }
+  75%  { transform: translateY(2px) rotate(-0.1deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Splash sub/actions — prevent flash of unstyled */
+.splash-sub, .splash-actions { opacity: 0; }
+
+/* ════════════════════════════════════════
+   CLEAR BUTTON / TAG ACTIVE STATES
+   ════════════════════════════════════════ */
+
+/* Tags — unselected is clearly dim, selected is unmistakably on */
+.tag {
+  background: transparent;
+  border: 1px solid #1e1e1e;
+  color: #404040;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tag:hover {
+  border-color: #303030;
+  color: #606060;
+}
+
+.tag.active {
+  background: var(--red);
+  border-color: var(--red-hi);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(176,36,36,0.3), 0 2px 10px rgba(139,26,26,0.25);
+}
+
+/* Onboarding tags — same logic */
+.ob-tag {
+  background: transparent;
+  border: 1px solid #1e1e1e;
+  color: #404040;
+  transition: border-color 0.12s, color 0.12s, background 0.12s;
+}
+
+.ob-tag:hover {
+  border-color: #303030;
+  color: #606060;
+}
+
+.ob-tag.active {
+  background: var(--red);
+  border-color: var(--red-hi);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgba(176,36,36,0.3), 0 2px 10px rgba(139,26,26,0.25);
+}
+
+/* Nav buttons — clearer active */
+.nav-btn {
+  color: #303030;
+  transition: color 0.15s;
+}
+
+.nav-btn.active {
+  color: var(--white);
+}
+
+.nav-btn.active svg {
+  stroke: var(--red-hi);
+}
+
+/* Save concept button — clear saved state */
+.save-concept-btn {
+  color: #404040;
+  border-color: #1e1e1e;
+  transition: all 0.15s;
+}
+
+.save-concept-btn:hover {
+  border-color: #303030;
+  color: #888;
+}
+
+.save-concept-btn.saved {
+  background: var(--red);
+  border-color: var(--red-hi);
+  color: #fff;
+}
+
+/* Remove old fadeUp animation interference on pages */
+.page { animation: none; }
+  </style>
+</head>
+<body>
+
+
+  <div id=&quot;app&quot;>
+
+    <!-- ── SPLASH ── -->
+    <div id=&quot;page-splash&quot; class=&quot;page active&quot;>
+      <div class=&quot;splash-wrap&quot;>
+        <div class=&quot;splash-bg&quot;></div>
+        <div class=&quot;splash-content&quot;>
+          <div class=&quot;splash-logo&quot;>
+            <div class=&quot;splash-mark&quot;>
+              <svg fill=&quot;none&quot; viewBox=&quot;0 0 28 28&quot; width=&quot;48&quot; height=&quot;48&quot;>
+                <rect fill=&quot;none&quot; height=&quot;14&quot; stroke=&quot;#8B1A1A&quot; stroke-width=&quot;1.5&quot; width=&quot;14&quot; x=&quot;2&quot; y=&quot;2&quot;/>
+                <rect fill=&quot;#8B1A1A&quot; height=&quot;14&quot; opacity=&quot;0.8&quot; width=&quot;14&quot; x=&quot;12&quot; y=&quot;12&quot;/>
+                <rect fill=&quot;none&quot; height=&quot;14&quot; opacity=&quot;0.2&quot; stroke=&quot;#ededea&quot; stroke-width=&quot;0.75&quot; width=&quot;14&quot; x=&quot;7&quot; y=&quot;7&quot;/>
+              </svg>
+            </div>
+            <span class=&quot;splash-wordmark&quot;>Flash<span>Lab</span></span>
+          </div>
+
+          <div class=&quot;splash-text&quot;>
+            <h1 class=&quot;splash-headline&quot;>Every concept<br/>starts with<br/><span class=&quot;splash-accent&quot;>a feeling.</span></h1>
+            <p class=&quot;splash-sub&quot;>Turn client stories, symbols, and ideas into fully considered tattoo concepts — before you start to draw.</p>
+          </div>
+
+          <div class=&quot;splash-actions&quot;>
+            <button class=&quot;splash-cta&quot; id=&quot;splashCta&quot;>
+              <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M13 10V3L4 14h7v7l9-11h-7z&quot;/></svg>
+              Start Creating
+            </button>
+            <p class=&quot;splash-note&quot;>Free to use · No account needed</p>
+          </div>
+        </div>
+
+        <div class=&quot;splash-footer&quot;>
+          <span class=&quot;splash-footer-text&quot;>Flash Lab · Artist Tools</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── HOME ── -->
+    <div id=&quot;page-home&quot; class=&quot;page active&quot;>
+      <header class=&quot;topbar&quot;>
+        <div class=&quot;logo&quot;>
+          <div class=&quot;logo-mark&quot;>
+            <svg fill=&quot;none&quot; viewBox=&quot;0 0 28 28&quot;>
+              <rect fill=&quot;none&quot; height=&quot;14&quot; stroke=&quot;#8B1A1A&quot; stroke-width=&quot;1.5&quot; width=&quot;14&quot; x=&quot;2&quot; y=&quot;2&quot;/>
+              <rect fill=&quot;#8B1A1A&quot; height=&quot;14&quot; opacity=&quot;0.8&quot; width=&quot;14&quot; x=&quot;12&quot; y=&quot;12&quot;/>
+              <rect fill=&quot;none&quot; height=&quot;14&quot; opacity=&quot;0.2&quot; stroke=&quot;#ededea&quot; stroke-width=&quot;0.75&quot; width=&quot;14&quot; x=&quot;7&quot; y=&quot;7&quot;/>
+            </svg>
+          </div>
+          <span class=&quot;logo-wordmark&quot;>Flash<span>Lab</span></span>
+        </div>
+        <div class=&quot;topbar-right&quot;>
+          <button aria-label=&quot;Notifications&quot; class=&quot;icon-btn&quot;>
+            <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+              <path d=&quot;M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0&quot;/>
+            </svg>
+          </button>
+          <button aria-label=&quot;Menu&quot; class=&quot;icon-btn&quot;>
+            <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+              <line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;6&quot; y2=&quot;6&quot;/>
+              <line x1=&quot;4&quot; x2=&quot;14&quot; y1=&quot;12&quot; y2=&quot;12&quot;/>
+              <line x1=&quot;4&quot; x2=&quot;20&quot; y1=&quot;18&quot; y2=&quot;18&quot;/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <section class=&quot;hero&quot;>
+        <p class=&quot;hero-label&quot;>Artist Tools</p>
+        <h1 class=&quot;hero-title&quot;>Expand<br/><span class=&quot;line2&quot;>your vision.</span></h1>
+        <p class=&quot;hero-desc&quot;>Generate concepts, fill flash sheets, and branch ideas — without losing your hand in the process.</p>
+      </section>
+
+      <div class=&quot;actions&quot;>
+        <div class=&quot;action-card primary&quot;>
+          <div class=&quot;card-accent&quot;></div>
+          <div class=&quot;card-body&quot;>
+            <div class=&quot;card-info&quot;>
+              <div class=&quot;card-tag&quot;>Start fresh</div>
+              <div class=&quot;card-title&quot;>Generate Ideas</div>
+              <div class=&quot;card-sub&quot;>Client brief, theme, symbolism</div>
+            </div>
+            <div class=&quot;card-icon-wrap&quot;>
+              <svg fill=&quot;none&quot; stroke=&quot;white&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                <path d=&quot;M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z&quot;/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class=&quot;action-card secondary&quot;>
+          <div class=&quot;card-accent&quot;></div>
+          <div class=&quot;card-body&quot;>
+            <div class=&quot;card-info&quot;>
+              <div class=&quot;card-tag&quot;>Upload &amp;amp; expand</div>
+              <div class=&quot;card-title&quot;>From Existing Work</div>
+              <div class=&quot;card-sub&quot;>Build on what you&#39;ve made</div>
+            </div>
+            <div class=&quot;card-icon-wrap&quot;>
+              <svg fill=&quot;none&quot; stroke=&quot;#888&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                <rect height=&quot;18&quot; rx=&quot;1&quot; width=&quot;18&quot; x=&quot;3&quot; y=&quot;3&quot;/>
+                <path d=&quot;M3 9l4-4 4 4 4-4 4 4&quot;/>
+                <path d=&quot;M3 15l4 4 4-4 4 4 4-4&quot;/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── GENERATE IDEAS ── -->
+    <div id=&quot;page-ideas&quot; class=&quot;page&quot;>
+      <header class=&quot;topbar&quot;>
+        <button class=&quot;back-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 18l-6-6 6-6&quot;/></svg>
+          Back
+        </button>
+        <span class=&quot;topbar-title&quot;>Generate</span>
+        <div class=&quot;topbar-right&quot;></div>
+      </header>
+
+      <div class=&quot;page-header&quot;>
+        <p class=&quot;page-eyebrow&quot;>New Session</p>
+        <h1 class=&quot;page-title&quot;>Generate<br/>Ideas</h1>
+        <p class=&quot;page-desc&quot;>Describe what you know — client story, symbols, feeling. We&#39;ll help map out the rest.</p>
+      </div>
+
+      <div class=&quot;form&quot;>
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Concept or theme <span class=&quot;required&quot;>*</span></label>
+          <textarea id=&quot;concept&quot; oninput=&quot;updateCount(this, &#39;concept-count&#39;, 300)&quot; placeholder=&quot;e.g. loss and renewal, grandmother who loved birds, Norse mythology — describe the feeling or story behind it...&quot; rows=&quot;4&quot;></textarea>
+          <div class=&quot;field-meta&quot;>
+            <span class=&quot;field-hint&quot;>The more specific, the better the output</span>
+            <span class=&quot;char-count&quot; id=&quot;concept-count&quot;>0 / 300</span>
+          </div>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Symbols to incorporate</label>
+          <input placeholder=&quot;e.g. raven, hourglass, wildflowers, serpent...&quot; type=&quot;text&quot;/>
+          <div class=&quot;field-meta&quot;><span class=&quot;field-hint&quot;>Separate with commas</span></div>
+        </div>
+
+        <div class=&quot;form-divider&quot;></div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Style</label>
+          <div class=&quot;tag-grid&quot;>
+            <button class=&quot;tag active&quot; onclick=&quot;toggleTag(this)&quot;>Traditional</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Japanese</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Blackwork</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Neo-Trad</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Fine Line</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Illustrative</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Geometric</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Realism</button>
+          </div>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Purpose</label>
+          <div class=&quot;tag-grid&quot;>
+            <button class=&quot;tag active&quot; onclick=&quot;toggleExclusive(this, &#39;purpose&#39;)&quot;>Client Piece</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;purpose&#39;)&quot;>Flash Sheet</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;purpose&#39;)&quot;>Personal Work</button>
+          </div>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Placement <span class=&quot;optional-label&quot;>optional</span></label>
+          <div class=&quot;tag-grid&quot;>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;placement&#39;)&quot;>Sleeve</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;placement&#39;)&quot;>Back piece</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;placement&#39;)&quot;>Small / single</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;placement&#39;)&quot;>Chest</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleExclusive(this, &#39;placement&#39;)&quot;>Leg</button>
+          </div>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Additional notes <span class=&quot;optional-label&quot;>optional</span></label>
+          <textarea placeholder=&quot;Anything else — client preferences, things to avoid, mood or references...&quot; rows=&quot;3&quot;></textarea>
+        </div>
+      </div>
+
+      <div class=&quot;submit-area&quot;>
+        <p class=&quot;submit-hint&quot;>Ideas are generated, not drawn — your hand stays the output.</p>
+        <button class=&quot;generate-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M13 10V3L4 14h7v7l9-11h-7z&quot;/></svg>
+          Generate Ideas
+        </button>
+      </div>
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── FROM EXISTING WORK ── -->
+    <div id=&quot;page-existing&quot; class=&quot;page&quot;>
+      <header class=&quot;topbar&quot;>
+        <button class=&quot;back-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 18l-6-6 6-6&quot;/></svg>
+          Back
+        </button>
+        <span class=&quot;topbar-title&quot;>Existing Work</span>
+        <div class=&quot;topbar-right&quot;></div>
+      </header>
+
+      <div class=&quot;page-header&quot;>
+        <p class=&quot;page-eyebrow&quot;>Upload &amp;amp; Expand</p>
+        <h1 class=&quot;page-title&quot;>From Your<br/>Work</h1>
+        <p class=&quot;page-desc&quot;>Upload your piece. Tell us what you&#39;re working toward — we&#39;ll analyse what&#39;s there and give you directions to grow from it.</p>
+      </div>
+
+      <div class=&quot;form&quot;>
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Your artwork <span class=&quot;required&quot;>*</span></label>
+          <div class=&quot;upload-zone&quot; id=&quot;uploadZone&quot;>
+            <input accept=&quot;image/*&quot; onchange=&quot;handleUpload(this)&quot; type=&quot;file&quot;/>
+            <div class=&quot;upload-icon&quot;>
+              <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1&quot; viewBox=&quot;0 0 24 24&quot;>
+                <rect height=&quot;18&quot; rx=&quot;1&quot; width=&quot;18&quot; x=&quot;3&quot; y=&quot;3&quot;/>
+                <path d=&quot;M3 9l4-4 4 4 4-4 4 4&quot;/>
+                <path d=&quot;M3 15l4 4 4-4 4 4 4-4&quot;/>
+              </svg>
+            </div>
+            <div class=&quot;upload-title&quot;>Tap to Upload</div>
+            <div class=&quot;upload-sub&quot;>Your flash, WIP, or finished piece — JPG or PNG</div>
+          </div>
+          <div class=&quot;preview-wrap&quot; id=&quot;previewWrap&quot;>
+            <img alt=&quot;Your uploaded artwork&quot; id=&quot;previewImg&quot; src=&quot;&quot;/>
+            <div class=&quot;preview-overlay&quot;>
+              <span class=&quot;preview-label&quot;>Uploaded</span>
+              <button class=&quot;remove-btn&quot; onclick=&quot;removeUpload()&quot;>Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Describe what&#39;s in it <span class=&quot;required&quot;>*</span></label>
+          <textarea placeholder=&quot;e.g. A crane and koi on a Japanese nature flash sheet — bold outlines, traditional palette...&quot; rows=&quot;3&quot;></textarea>
+          <span class=&quot;field-hint&quot;>Tell us what elements are already there and the style</span>
+        </div>
+
+        <div class=&quot;form-divider&quot;></div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>What do you need?</label>
+          <textarea placeholder=&quot;e.g. Need 3-4 more pieces to fill the sheet, want to keep the composition balanced, something that bridges the two main elements...&quot; rows=&quot;3&quot;></textarea>
+        </div>
+
+        <div class=&quot;field-group&quot;>
+          <label class=&quot;field-label&quot;>Direction</label>
+          <div class=&quot;tag-grid&quot;>
+            <button class=&quot;tag active&quot; onclick=&quot;toggleTag(this)&quot;>Fill the sheet</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Complement existing</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Find what&#39;s missing</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Explore variations</button>
+            <button class=&quot;tag&quot; onclick=&quot;toggleTag(this)&quot;>Grow the concept</button>
+          </div>
+        </div>
+      </div>
+
+      <div class=&quot;submit-area&quot;>
+        <p class=&quot;submit-hint&quot;>Ideas only — your hand stays the output.</p>
+        <button class=&quot;generate-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M13 10V3L4 14h7v7l9-11h-7z&quot;/></svg>
+          Analyse &amp;amp; Expand
+        </button>
+      </div>
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── RESULTS ── -->
+    <div id=&quot;page-results&quot; class=&quot;page&quot;>
+      <div class=&quot;loading-overlay&quot; id=&quot;loadingOverlay&quot;>
+        <div class=&quot;spinner&quot;></div>
+        <div class=&quot;loading-text&quot;>Thinking...</div>
+      </div>
+
+      <header class=&quot;topbar&quot;>
+        <button class=&quot;back-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 18l-6-6 6-6&quot;/></svg>
+          Back
+        </button>
+        <span class=&quot;topbar-title&quot;>Results</span>
+        <div class=&quot;topbar-right&quot;></div>
+      </header>
+
+      <div class=&quot;session-bar&quot; onclick=&quot;toggleEdit()&quot;>
+        <div class=&quot;session-info&quot;>
+          <div class=&quot;session-label&quot; id=&quot;sessionLabel&quot;>Generate Ideas</div>
+          <div class=&quot;session-query&quot; id=&quot;sessionQuery&quot;>—</div>
+          <div class=&quot;session-meta&quot; id=&quot;sessionMeta&quot;>Just now</div>
+        </div>
+        <div class=&quot;edit-toggle&quot; id=&quot;editToggle&quot;>
+          Edit
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M19 9l-7 7-7-7&quot;/></svg>
+        </div>
+      </div>
+
+      <div class=&quot;edit-panel&quot; id=&quot;editPanel&quot;>
+        <div>
+          <label class=&quot;edit-field-label&quot;>Concept or theme</label>
+          <textarea class=&quot;edit-input&quot; id=&quot;editConcept&quot; rows=&quot;3&quot;></textarea>
+        </div>
+        <div>
+          <label class=&quot;edit-field-label&quot;>Symbols to incorporate</label>
+          <textarea class=&quot;edit-input&quot; id=&quot;editSymbols&quot; rows=&quot;2&quot;></textarea>
+        </div>
+        <div>
+          <label class=&quot;edit-field-label&quot;>Additional notes</label>
+          <textarea class=&quot;edit-input&quot; id=&quot;editNotes&quot; placeholder=&quot;Anything to adjust or add...&quot; rows=&quot;2&quot;></textarea>
+        </div>
+        <button class=&quot;regenerate-btn&quot; onclick=&quot;regenerate()&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+            <path d=&quot;M23 4v6h-6M1 20v-6h6&quot;/>
+            <path d=&quot;M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15&quot;/>
+          </svg>
+          Regenerate
+        </button>
+      </div>
+
+      <!-- RESULTS BODY — populated by JS -->
+      <div class=&quot;results-body&quot; id=&quot;resultsBody&quot;></div>
+
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── SAVED ── -->
+    <div id=&quot;page-saved&quot; class=&quot;page&quot;>
+      <header class=&quot;topbar&quot;>
+        <span class=&quot;logo-wordmark&quot;>Flash<span>Lab</span></span>
+      </header>
+
+      <div class=&quot;saved-header&quot;>
+        <div class=&quot;saved-header-title&quot;>Saved</div>
+        <div class=&quot;saved-count&quot; id=&quot;savedCount&quot;>0 concepts</div>
+      </div>
+
+      <div class=&quot;saved-list&quot; id=&quot;savedList&quot;></div>
+
+      <div class=&quot;empty-state&quot; id=&quot;emptyState&quot;>
+        <div class=&quot;empty-icon&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1&quot; viewBox=&quot;0 0 24 24&quot;>
+            <path d=&quot;M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z&quot;/>
+          </svg>
+        </div>
+        <div class=&quot;empty-title&quot;>Nothing saved yet</div>
+        <div class=&quot;empty-desc&quot;>Generate ideas and save the ones you want to come back to.</div>
+        <button class=&quot;empty-cta&quot; onclick=&quot;showPage(&#39;page-home&#39;)&quot;>Start a Session</button>
+      </div>
+
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── SAVED DETAIL ── -->
+    <div id=&quot;page-saved-detail&quot; class=&quot;page&quot;>
+      <header class=&quot;topbar&quot;>
+        <button class=&quot;back-btn&quot; onclick=&quot;showPage(&#39;page-saved&#39;)&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M15 18l-6-6 6-6&quot;/></svg>
+          Saved
+        </button>
+        <span class=&quot;topbar-title&quot;>Concept</span>
+        <button class=&quot;icon-btn delete-detail-btn&quot; id=&quot;deleteDetailBtn&quot; title=&quot;Delete&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+            <path d=&quot;M18 6L6 18M6 6l12 12&quot;/>
+          </svg>
+        </button>
+      </header>
+      <div id=&quot;savedDetailContent&quot;></div>
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div id=&quot;page-profile&quot; class=&quot;page&quot;>
+      <header class=&quot;topbar&quot;>
+        <span class=&quot;logo-wordmark&quot;>Flash<span>Lab</span></span>
+        <button aria-label=&quot;Settings&quot; class=&quot;settings-btn&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+            <circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/>
+            <path d=&quot;M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z&quot;/>
+          </svg>
+        </button>
+      </header>
+
+      <div class=&quot;profile-header&quot;>
+        <div class=&quot;avatar-row&quot;>
+          <div class=&quot;avatar&quot;>
+            A
+            <div class=&quot;avatar-edit&quot;>
+              <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                <path d=&quot;M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7&quot;/>
+                <path d=&quot;M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z&quot;/>
+              </svg>
+            </div>
+          </div>
+          <div class=&quot;profile-info&quot;>
+            <div class=&quot;profile-name&quot;>Artist Name</div>
+            <div class=&quot;profile-handle&quot;>@artisthandle</div>
+            <div class=&quot;profile-badge&quot;><span class=&quot;badge-dot&quot;></span>Pro Plan</div>
+          </div>
+        </div>
+        <div class=&quot;stats-grid&quot;>
+          <div class=&quot;stat-box&quot;>
+            <span class=&quot;stat-num&quot; id=&quot;profileSessions&quot;>0</span>
+            <span class=&quot;stat-label&quot;>Sessions</span>
+          </div>
+          <div class=&quot;stat-box&quot;>
+            <span class=&quot;stat-num&quot; id=&quot;profileSaved&quot;>0</span>
+            <span class=&quot;stat-label&quot;>Saved</span>
+          </div>
+          <div class=&quot;stat-box&quot;>
+            <span class=&quot;stat-num&quot; id=&quot;profileMonth&quot;>0</span>
+            <span class=&quot;stat-label&quot;>This Month</span>
+          </div>
+        </div>
+      </div>
+
+      <div class=&quot;section&quot;>
+        <div class=&quot;section-title&quot;>Account</div>
+        <div class=&quot;menu-list&quot;>
+          <div class=&quot;menu-row&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7&quot;/>
+                  <path d=&quot;M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Edit Profile</div><div class=&quot;menu-sub&quot;>Name, handle, studio</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+          <div class=&quot;menu-row&quot; onclick=&quot;localStorage.removeItem(&#39;flashlab_profile&#39;); artistProfile=null; showPage(&#39;page-onboarding&#39;);&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M23 4v6h-6M1 20v-6h6&quot;/><path d=&quot;M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Update Practice Profile</div><div class=&quot;menu-sub&quot;>Styles, work types, experience</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+          <div class=&quot;menu-row&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Subscription</div><div class=&quot;menu-sub&quot;>Pro Plan · Active</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><span class=&quot;menu-value&quot;>Manage</span><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+          <div class=&quot;menu-row&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Notifications</div><div class=&quot;menu-sub&quot;>Session reminders, updates</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><span class=&quot;menu-value&quot;>On</span><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class=&quot;section&quot;>
+        <div class=&quot;section-title&quot;>Support</div>
+        <div class=&quot;menu-list&quot;>
+          <div class=&quot;menu-row&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/><path d=&quot;M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Help &amp;amp; FAQ</div><div class=&quot;menu-sub&quot;>How Flash Lab works</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+          <div class=&quot;menu-row&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Send Feedback</div><div class=&quot;menu-sub&quot;>Help shape the tool</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class=&quot;section&quot;>
+        <div class=&quot;section-title&quot;></div>
+        <div class=&quot;menu-list&quot;>
+          <div class=&quot;menu-row danger&quot;>
+            <div class=&quot;menu-row-left&quot;>
+              <div class=&quot;menu-icon&quot;>
+                <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+                  <path d=&quot;M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1&quot;/>
+                </svg>
+              </div>
+              <div><div class=&quot;menu-text&quot;>Sign Out</div></div>
+            </div>
+            <div class=&quot;menu-row-right&quot;><svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M9 18l6-6-6-6&quot;/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <div class=&quot;version-note&quot;>Flash Lab · v1.0.0</div>
+      <div class=&quot;page-end&quot;></div>
+    </div>
+
+    <!-- ── ONBOARDING ── -->
+    <div id=&quot;page-onboarding&quot; class=&quot;page&quot;>
+      <div class=&quot;onboarding-wrap&quot;>
+        <div class=&quot;ob-logo&quot;>
+          <div class=&quot;logo-mark&quot;>
+            <svg fill=&quot;none&quot; viewBox=&quot;0 0 28 28&quot;>
+              <rect fill=&quot;none&quot; height=&quot;14&quot; stroke=&quot;#8B1A1A&quot; stroke-width=&quot;1.5&quot; width=&quot;14&quot; x=&quot;2&quot; y=&quot;2&quot;/>
+              <rect fill=&quot;#8B1A1A&quot; height=&quot;14&quot; opacity=&quot;0.8&quot; width=&quot;14&quot; x=&quot;12&quot; y=&quot;12&quot;/>
+              <rect fill=&quot;none&quot; height=&quot;14&quot; opacity=&quot;0.2&quot; stroke=&quot;#ededea&quot; stroke-width=&quot;0.75&quot; width=&quot;14&quot; x=&quot;7&quot; y=&quot;7&quot;/>
+            </svg>
+          </div>
+          <span class=&quot;logo-wordmark&quot;>Flash<span>Lab</span></span>
+        </div>
+
+        <div class=&quot;ob-header&quot;>
+          <h1 class=&quot;ob-title&quot;>Set up your<br/>profile.</h1>
+          <p class=&quot;ob-desc&quot;>Tell us about your practice so every brief is tailored to how you work.</p>
+        </div>
+
+        <div class=&quot;ob-section&quot;>
+          <div class=&quot;ob-section-label&quot;>Your main styles</div>
+          <div class=&quot;ob-tags&quot; id=&quot;onboarding-styles&quot;>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Traditional&quot; onclick=&quot;obToggle(this)&quot;>Traditional</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Japanese&quot; onclick=&quot;obToggle(this)&quot;>Japanese</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Blackwork&quot; onclick=&quot;obToggle(this)&quot;>Blackwork</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Neo-Trad&quot; onclick=&quot;obToggle(this)&quot;>Neo-Trad</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Fine Line&quot; onclick=&quot;obToggle(this)&quot;>Fine Line</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Illustrative&quot; onclick=&quot;obToggle(this)&quot;>Illustrative</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Geometric&quot; onclick=&quot;obToggle(this)&quot;>Geometric</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Realism&quot; onclick=&quot;obToggle(this)&quot;>Realism</button>
+          </div>
+        </div>
+
+        <div class=&quot;ob-section&quot;>
+          <div class=&quot;ob-section-label&quot;>What you mostly tattoo</div>
+          <div class=&quot;ob-tags&quot; id=&quot;onboarding-work&quot;>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Sleeves&quot; onclick=&quot;obToggle(this)&quot;>Sleeves</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Back pieces&quot; onclick=&quot;obToggle(this)&quot;>Back pieces</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Small / single pieces&quot; onclick=&quot;obToggle(this)&quot;>Small / single</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Flash sheets&quot; onclick=&quot;obToggle(this)&quot;>Flash sheets</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Chest pieces&quot; onclick=&quot;obToggle(this)&quot;>Chest pieces</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Leg pieces&quot; onclick=&quot;obToggle(this)&quot;>Leg pieces</button>
+          </div>
+        </div>
+
+        <div class=&quot;ob-section&quot;>
+          <div class=&quot;ob-section-label&quot;>Experience level</div>
+          <div class=&quot;ob-tags&quot; id=&quot;onboarding-experience&quot;>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Apprentice (0-2 years)&quot; onclick=&quot;obToggle(this, &#39;experience&#39;)&quot;>Apprentice</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Working artist (2-5 years)&quot; onclick=&quot;obToggle(this, &#39;experience&#39;)&quot;>Working artist</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Established artist (5-10 years)&quot; onclick=&quot;obToggle(this, &#39;experience&#39;)&quot;>Established</button>
+            <button class=&quot;ob-tag&quot; data-value=&quot;Veteran (10+ years)&quot; onclick=&quot;obToggle(this, &#39;experience&#39;)&quot;>Veteran</button>
+          </div>
+        </div>
+
+        <button class=&quot;ob-cta&quot; onclick=&quot;completeOnboarding()&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;><path d=&quot;M13 10V3L4 14h7v7l9-11h-7z&quot;/></svg>
+          Get Started
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <nav class=&quot;bottomnav&quot;>
+    <button class=&quot;nav-btn active&quot; data-page=&quot;page-home&quot;>
+      <svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;>
+        <path d=&quot;M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z&quot;/>
+        <polyline points=&quot;9,22 9,12 15,12 15,22&quot;/>
+      </svg>
+      Home
+    </button>
+    <button class=&quot;nav-btn&quot; data-page=&quot;page-ideas&quot;>
+      <svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;>
+        <circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot;/>
+        <line x1=&quot;12&quot; y1=&quot;8&quot; x2=&quot;12&quot; y2=&quot;16&quot;/>
+        <line x1=&quot;8&quot; y1=&quot;12&quot; x2=&quot;16&quot; y2=&quot;12&quot;/>
+      </svg>
+      Create
+    </button>
+    <button class=&quot;nav-btn&quot; data-page=&quot;page-saved&quot;>
+      <svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;>
+        <path d=&quot;M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z&quot;/>
+      </svg>
+      Saved
+    </button>
+    <button class=&quot;nav-btn&quot; data-page=&quot;page-profile&quot;>
+      <svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot;>
+        <path d=&quot;M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2&quot;/>
+        <circle cx=&quot;12&quot; cy=&quot;7&quot; r=&quot;4&quot;/>
+      </svg>
+      Profile
+    </button>
+  </nav>
+
+
+<script>
+const ANTHROPIC_API_KEY = &#39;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&#39;;
+
+
+// ── STORE ──
+let savedSessions = [];
+let currentSession = null;
+let sessionCount = 0;
+let uploadedImageBase64 = null;
+let uploadedImageType = null;
+
+// ── ARTIST PROFILE ──
+let artistProfile = JSON.parse(localStorage.getItem(&#39;flashlab_profile&#39;) || &#39;null&#39;);
+
+function saveProfile(profile) {
+  artistProfile = profile;
+  localStorage.setItem(&#39;flashlab_profile&#39;, JSON.stringify(profile));
+}
+
+function getProfileContext() {
+  if (!artistProfile) return &#39;&#39;;
+  const parts = [];
+  if (artistProfile.styles?.length) parts.push(`Artist&#39;s primary styles: ${artistProfile.styles.join(&#39;, &#39;)}`);
+  if (artistProfile.workTypes?.length) parts.push(`Mostly tattoos: ${artistProfile.workTypes.join(&#39;, &#39;)}`);
+  if (artistProfile.experience) parts.push(`Experience level: ${artistProfile.experience}`);
+  return parts.length ? `\nArtist context:\n${parts.join(&#39;\n&#39;)}\n` : &#39;&#39;;
+}
+
+// ── NAVIGATION ──
+function showPage(pageId) {
+  document.querySelectorAll(&#39;.page&#39;).forEach(p => p.classList.remove(&#39;active&#39;));
+  const target = document.getElementById(pageId);
+  if (target) {
+    target.classList.add(&#39;active&#39;);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll(&#39;.nav-btn[data-page]&#39;).forEach(btn => {
+    btn.classList.toggle(&#39;active&#39;, btn.dataset.page === pageId);
+  });
+  // hide nav on splash and onboarding
+  const noNav = [&#39;page-splash&#39;, &#39;page-onboarding&#39;, &#39;page-saved-detail&#39;];
+  const nav = document.querySelector(&#39;.bottomnav&#39;);
+  if (nav) nav.style.display = noNav.includes(pageId) ? &#39;none&#39; : &#39;flex&#39;;
+  if (pageId === &#39;page-saved&#39;) renderSavedPage();
+  if (pageId === &#39;page-profile&#39;) renderProfile();
+}
+
+document.addEventListener(&#39;DOMContentLoaded&#39;, () => {
+  document.querySelectorAll(&#39;.nav-btn[data-page]&#39;).forEach(btn => {
+    btn.addEventListener(&#39;click&#39;, () => showPage(btn.dataset.page));
+  });
+
+  const primary = document.querySelector(&#39;.action-card.primary&#39;);
+  const secondary = document.querySelector(&#39;.action-card.secondary&#39;);
+  if (primary) primary.addEventListener(&#39;click&#39;, () => showPage(&#39;page-ideas&#39;));
+  if (secondary) secondary.addEventListener(&#39;click&#39;, () => showPage(&#39;page-existing&#39;));
+
+  document.querySelectorAll(&#39;.back-btn&#39;).forEach(btn => {
+    btn.addEventListener(&#39;click&#39;, () => {
+      const page = btn.closest(&#39;.page&#39;);
+      if (page &amp;&amp; page.id === &#39;page-saved-detail&#39;) return; // handled by onclick
+      showPage(&#39;page-home&#39;);
+    });
+  });
+
+  document.querySelectorAll(&#39;.generate-btn&#39;).forEach(btn => {
+    btn.addEventListener(&#39;click&#39;, handleGenerate);
+  });
+
+  // splash CTA
+  const splashCta = document.getElementById(&#39;splashCta&#39;);
+  if (splashCta) {
+    splashCta.addEventListener(&#39;click&#39;, () => {
+      if (!artistProfile) {
+        showPage(&#39;page-onboarding&#39;);
+      } else {
+        showPage(&#39;page-home&#39;);
+      }
+    });
+  }
+
+  // always start on splash
+  showPage(&#39;page-splash&#39;);
+});
+
+// ── FORM COLLECTION ──
+function collectForm() {
+  const activePage = document.querySelector(&#39;.page.active&#39;);
+  const pageId = activePage ? activePage.id : &#39;&#39;;
+
+  if (pageId === &#39;page-ideas&#39;) {
+    const concept = document.getElementById(&#39;concept&#39;)?.value || &#39;&#39;;
+    const symbols = activePage.querySelector(&#39;input[type=&quot;text&quot;]&#39;)?.value || &#39;&#39;;
+    const styles = [...activePage.querySelectorAll(&#39;.tag-grid .tag.active&#39;)].map(t => t.textContent.trim()).join(&#39;, &#39;);
+    const purpose = activePage.querySelector(&#39;[onclick*=&quot;purpose&quot;].active&#39;)?.textContent.trim() || &#39;&#39;;
+    const placement = activePage.querySelector(&#39;[onclick*=&quot;placement&quot;].active&#39;)?.textContent.trim() || &#39;&#39;;
+    const notes = activePage.querySelectorAll(&#39;textarea&#39;)[1]?.value || &#39;&#39;;
+    return { mode: &#39;ideas&#39;, concept, symbols, styles, purpose, placement, notes };
+  }
+
+  if (pageId === &#39;page-existing&#39;) {
+    const description = activePage.querySelectorAll(&#39;textarea&#39;)[0]?.value || &#39;&#39;;
+    const needs = activePage.querySelectorAll(&#39;textarea&#39;)[1]?.value || &#39;&#39;;
+    const direction = [...activePage.querySelectorAll(&#39;.tag.active&#39;)].map(t => t.textContent.trim()).join(&#39;, &#39;);
+    return { mode: &#39;existing&#39;, description, needs, direction };
+  }
+
+  return null;
+}
+
+// ── PROMPTS ──
+function buildPrompt(data) {
+  if (data.mode === &#39;ideas&#39;) {
+    return `You are a creative director for tattoo artists who deeply understands symbolism, cultural meaning, and visual storytelling in tattoo work.
+${getProfileContext()}
+Generate a tattoo concept brief based on the following:
+
+Concept/Theme: ${data.concept}
+${data.symbols ? `Symbols to incorporate: ${data.symbols}` : &#39;&#39;}
+${data.styles ? `Style: ${data.styles}` : &#39;&#39;}
+${data.purpose ? `Purpose: ${data.purpose}` : &#39;&#39;}
+${data.placement ? `Placement: ${data.placement}` : &#39;&#39;}
+${data.notes ? `Additional notes: ${data.notes}` : &#39;&#39;}
+
+Give TWO distinct directions the artist could take this concept — not variations of the same idea, but genuinely different interpretations or approaches. Each direction should feel like a fully considered creative path.
+
+For each direction include:
+- The core idea and what makes it distinct
+- Key elements with their symbolism and visual role
+- How they work together compositionally
+- Why the chosen style serves this concept specifically
+- Plain-language talking points the artist can use to explain the piece to a client
+
+Respond ONLY with a JSON object in this exact format, no markdown, no extra text:
+{
+  &quot;concept_title&quot;: &quot;A short evocative title for this brief (3-6 words)&quot;,
+  &quot;direction_a&quot;: {
+    &quot;title&quot;: &quot;Direction title&quot;,
+    &quot;summary&quot;: &quot;2-3 sentence overview of this direction and what makes it distinct&quot;,
+    &quot;elements&quot;: [
+      {
+        &quot;name&quot;: &quot;Element name&quot;,
+        &quot;role&quot;: &quot;Primary / Secondary / Accent&quot;,
+        &quot;meaning&quot;: &quot;Why this element — symbolism, cultural context, what it brings to the piece&quot;,
+        &quot;visual_note&quot;: &quot;How it should look, feel, or relate to other elements&quot;
+      }
+    ],
+    &quot;composition&quot;: &quot;How the elements come together — flow, weight, placement, negative space&quot;,
+    &quot;feeling&quot;: &quot;The emotional or narrative quality of the finished piece&quot;,
+    &quot;style_fit&quot;: &quot;Why the chosen style serves this concept — what the style brings technically and aesthetically, what it would lose in a different style&quot;,
+    &quot;client_talking_points&quot;: [&quot;Talking point 1 in plain language a client would understand&quot;, &quot;Talking point 2&quot;, &quot;Talking point 3&quot;]
+  },
+  &quot;direction_b&quot;: {
+    &quot;title&quot;: &quot;Direction title&quot;,
+    &quot;summary&quot;: &quot;2-3 sentence overview of this direction and what makes it distinct&quot;,
+    &quot;elements&quot;: [
+      {
+        &quot;name&quot;: &quot;Element name&quot;,
+        &quot;role&quot;: &quot;Primary / Secondary / Accent&quot;,
+        &quot;meaning&quot;: &quot;Why this element — symbolism, cultural context, what it brings to the piece&quot;,
+        &quot;visual_note&quot;: &quot;How it should look, feel, or relate to other elements&quot;
+      }
+    ],
+    &quot;composition&quot;: &quot;How the elements come together — flow, weight, placement, negative space&quot;,
+    &quot;feeling&quot;: &quot;The emotional or narrative quality of the finished piece&quot;,
+    &quot;style_fit&quot;: &quot;Why the chosen style serves this concept — what the style brings technically and aesthetically, what it would lose in a different style&quot;,
+    &quot;client_talking_points&quot;: [&quot;Talking point 1 in plain language a client would understand&quot;, &quot;Talking point 2&quot;, &quot;Talking point 3&quot;]
+  }
+}`;
+  }
+
+  if (data.mode === &#39;existing&#39;) {
+    return `You are a creative director for tattoo artists who deeply understands symbolism, visual storytelling, and how to develop existing work.
+${getProfileContext()}
+An artist has shared their existing piece and wants direction to grow from it.
+
+What&#39;s in the work: ${data.description}
+${data.needs ? `What they need: ${data.needs}` : &#39;&#39;}
+${data.direction ? `Direction: ${data.direction}` : &#39;&#39;}
+
+First analyse what&#39;s already there — the symbolism at work, what the existing elements are saying, the visual weight and composition, and what the piece is building toward.
+
+Then give TWO distinct directions for how to grow, expand, or complement this work. Each direction should include why the style serves the concept and talking points the artist can use with their client.
+
+Respond ONLY with a JSON object in this exact format, no markdown, no extra text:
+{
+  &quot;concept_title&quot;: &quot;A short title that captures what this piece is about&quot;,
+  &quot;analysis&quot;: {
+    &quot;what_is_here&quot;: &quot;What the existing work contains and the story it&#39;s telling&quot;,
+    &quot;symbolism_at_work&quot;: &quot;What the symbols mean and how they&#39;re working together&quot;,
+    &quot;visual_reading&quot;: &quot;How the composition reads — weight, flow, what draws the eye&quot;,
+    &quot;what_it_needs&quot;: &quot;Honest assessment of what the piece is building toward or what feels unresolved&quot;
+  },
+  &quot;direction_a&quot;: {
+    &quot;title&quot;: &quot;Direction title&quot;,
+    &quot;summary&quot;: &quot;2-3 sentence overview of this direction&quot;,
+    &quot;elements&quot;: [
+      {
+        &quot;name&quot;: &quot;Element name&quot;,
+        &quot;role&quot;: &quot;Primary / Secondary / Accent&quot;,
+        &quot;meaning&quot;: &quot;Why this element fits and what it adds symbolically&quot;,
+        &quot;visual_note&quot;: &quot;How it integrates with what&#39;s already there&quot;
+      }
+    ],
+    &quot;composition&quot;: &quot;How this works with the existing piece — where it sits, how it connects&quot;,
+    &quot;feeling&quot;: &quot;What this direction adds to the overall narrative&quot;,
+    &quot;style_fit&quot;: &quot;Why this approach fits the existing style — what it honours and extends&quot;,
+    &quot;client_talking_points&quot;: [&quot;Talking point 1 in plain language&quot;, &quot;Talking point 2&quot;, &quot;Talking point 3&quot;]
+  },
+  &quot;direction_b&quot;: {
+    &quot;title&quot;: &quot;Direction title&quot;,
+    &quot;summary&quot;: &quot;2-3 sentence overview of this direction&quot;,
+    &quot;elements&quot;: [
+      {
+        &quot;name&quot;: &quot;Element name&quot;,
+        &quot;role&quot;: &quot;Primary / Secondary / Accent&quot;,
+        &quot;meaning&quot;: &quot;Why this element fits and what it adds symbolically&quot;,
+        &quot;visual_note&quot;: &quot;How it integrates with what&#39;s already there&quot;
+      }
+    ],
+    &quot;composition&quot;: &quot;How this works with the existing piece — where it sits, how it connects&quot;,
+    &quot;feeling&quot;: &quot;What this direction adds to the overall narrative&quot;,
+    &quot;style_fit&quot;: &quot;Why this approach fits the existing style — what it honours and extends&quot;,
+    &quot;client_talking_points&quot;: [&quot;Talking point 1 in plain language&quot;, &quot;Talking point 2&quot;, &quot;Talking point 3&quot;]
+  }
+}`;
+  }
+}
+
+// ── API ──
+async function callAPI(prompt, imageBase64 = null, imageType = null) {
+  let content;
+  if (imageBase64 &amp;&amp; imageType) {
+  console.log(&#39;Image type:&#39;, imageType);
+  console.log(&#39;Base64 length:&#39;, imageBase64.length);
+  console.log(&#39;Base64 start:&#39;, imageBase64.slice(0, 50));
+}
+  if (imageBase64 &amp;&amp; imageType) {
+    content = [
+      { type: &#39;image&#39;, source: { type: &#39;base64&#39;, media_type: imageType, data: imageBase64 } },
+      { type: &#39;text&#39;, text: prompt }
+    ];
+  } else {
+    content = prompt;
+  }
+
+  const response = await fetch(&#39;https://api.anthropic.com/v1/messages&#39;, {
+    method: &#39;POST&#39;,
+    headers: {
+      &#39;Content-Type&#39;: &#39;application/json&#39;,
+      &#39;x-api-key&#39;: ANTHROPIC_API_KEY,
+      &#39;anthropic-version&#39;: &#39;2023-06-01&#39;,
+      &#39;anthropic-dangerous-direct-browser-access&#39;: &#39;true&#39;
+    },
+    body: JSON.stringify({
+      model: &#39;claude-sonnet-4-20250514&#39;,
+      max_tokens: 2000,
+      messages: [{ role: &#39;user&#39;, content }]
+    })
+  });
+
+  if (!response.ok) throw new Error(`API error: ${response.status}`);
+  const data = await response.json();
+  return data.content[0].text;
+}
+
+// ── RENDER RESULTS ──
+function renderResults(json, formData) {
+  sessionCount++;
+  currentSession = { ...formData, id: Date.now(), json };
+
+  // session bar
+  document.getElementById(&#39;sessionLabel&#39;).textContent =
+    formData.mode === &#39;ideas&#39; ? &#39;Generate Ideas&#39; : &#39;Existing Work&#39;;
+  document.getElementById(&#39;sessionQuery&#39;).textContent =
+    json.concept_title || formData.concept || formData.description || &#39;Session&#39;;
+  document.getElementById(&#39;sessionMeta&#39;).textContent =
+    [formData.styles, formData.purpose].filter(Boolean).join(&#39; · &#39;) + (formData.styles || formData.purpose ? &#39; · &#39; : &#39;&#39;) + &#39;Just now&#39;;
+
+  // populate edit panel
+  if (document.getElementById(&#39;editConcept&#39;))
+    document.getElementById(&#39;editConcept&#39;).value = formData.concept || formData.description || &#39;&#39;;
+  if (document.getElementById(&#39;editSymbols&#39;))
+    document.getElementById(&#39;editSymbols&#39;).value = formData.symbols || &#39;&#39;;
+
+  const body = document.getElementById(&#39;resultsBody&#39;);
+
+  if (formData.mode === &#39;ideas&#39;) {
+    body.innerHTML = renderIdeasResults(json);
+  } else {
+    body.innerHTML = renderExistingResults(json);
+  }
+}
+
+function renderIdeasResults(json) {
+  return `
+    <div class=&quot;directions-container&quot;>
+      ${renderDirection(json.direction_a, &#39;A&#39;, json)}
+      ${renderDirection(json.direction_b, &#39;B&#39;, json)}
+    </div>
+  `;
+}
+
+function renderDirection(dir, label, json) {
+  const dirKey = label === &#39;A&#39; ? &#39;direction_a&#39; : &#39;direction_b&#39;;
+  return `
+    <div class=&quot;direction-block&quot; id=&quot;direction-${label}&quot;>
+      <div class=&quot;direction-header&quot;>
+        <div class=&quot;direction-label-wrap&quot;>
+          <span class=&quot;direction-label&quot;>Direction ${label}</span>
+          <span class=&quot;direction-title&quot;>${dir.title}</span>
+        </div>
+        <button class=&quot;save-concept-btn&quot; onclick=&quot;saveConcept(&#39;${label}&#39;)&quot;>
+          <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+            <path d=&quot;M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z&quot;/>
+          </svg>
+          Save
+        </button>
+      </div>
+
+      <p class=&quot;direction-summary&quot;>${dir.summary}</p>
+
+      <div class=&quot;direction-section&quot;>
+        <div class=&quot;direction-section-label&quot;>Elements</div>
+        ${dir.elements.map(el => `
+          <div class=&quot;element-card&quot;>
+            <div class=&quot;element-header&quot;>
+              <div class=&quot;element-name&quot;>${el.name}</div>
+              <span class=&quot;badge ${el.role === &#39;Primary&#39; ? &#39;primary-el&#39; : &#39;&#39;}&quot;>${el.role}</span>
+            </div>
+            <p class=&quot;element-meaning&quot;>${el.meaning}</p>
+            <p class=&quot;element-visual&quot;>${el.visual_note}</p>
+          </div>
+        `).join(&#39;&#39;)}
+      </div>
+
+      <div class=&quot;direction-section&quot;>
+        <div class=&quot;direction-section-label&quot;>Composition</div>
+        <p class=&quot;direction-body-text&quot;>${dir.composition}</p>
+      </div>
+
+      <div class=&quot;direction-section direction-feeling&quot;>
+        <div class=&quot;direction-section-label&quot;>The feeling</div>
+        <p class=&quot;direction-body-text&quot;>${dir.feeling}</p>
+      </div>
+
+      ${dir.style_fit ? `
+      <div class=&quot;direction-section&quot;>
+        <div class=&quot;direction-section-label&quot;>Why this style</div>
+        <p class=&quot;direction-body-text&quot;>${dir.style_fit}</p>
+      </div>
+      ` : &#39;&#39;}
+
+      ${dir.client_talking_points?.length ? `
+      <div class=&quot;direction-section direction-talking-points&quot;>
+        <div class=&quot;direction-section-label&quot;>Client talking points</div>
+        <div class=&quot;talking-points-list&quot;>
+          ${dir.client_talking_points.map(pt => `
+            <div class=&quot;talking-point&quot;>
+              <span class=&quot;talking-point-dot&quot;></span>
+              <span class=&quot;talking-point-text&quot;>${pt}</span>
+            </div>
+          `).join(&#39;&#39;)}
+        </div>
+      </div>
+      ` : &#39;&#39;}
+    </div>
+  `;
+}
+
+function renderExistingResults(json) {
+  const a = json.analysis;
+  return `
+    <div class=&quot;directions-container&quot;>
+
+      <div class=&quot;analysis-block&quot;>
+        <div class=&quot;analysis-header&quot;>
+          <span class=&quot;direction-label&quot;>Analysis</span>
+          <span class=&quot;direction-title&quot;>${json.concept_title}</span>
+        </div>
+        <div class=&quot;analysis-grid&quot;>
+          <div class=&quot;analysis-item&quot;>
+            <div class=&quot;analysis-item-label&quot;>What&#39;s here</div>
+            <p class=&quot;analysis-item-text&quot;>${a.what_is_here}</p>
+          </div>
+          <div class=&quot;analysis-item&quot;>
+            <div class=&quot;analysis-item-label&quot;>Symbolism at work</div>
+            <p class=&quot;analysis-item-text&quot;>${a.symbolism_at_work}</p>
+          </div>
+          <div class=&quot;analysis-item&quot;>
+            <div class=&quot;analysis-item-label&quot;>How it reads</div>
+            <p class=&quot;analysis-item-text&quot;>${a.visual_reading}</p>
+          </div>
+          <div class=&quot;analysis-item&quot;>
+            <div class=&quot;analysis-item-label&quot;>What it needs</div>
+            <p class=&quot;analysis-item-text&quot;>${a.what_it_needs}</p>
+          </div>
+        </div>
+      </div>
+
+      ${renderDirection(json.direction_a, &#39;A&#39;, json)}
+      ${renderDirection(json.direction_b, &#39;B&#39;, json)}
+    </div>
+  `;
+}
+
+// ── SAVE CONCEPT ──
+function saveConcept(label) {
+  if (!currentSession) return;
+
+  const btn = document.querySelector(`#direction-${label} .save-concept-btn`);
+  const dir = label === &#39;A&#39; ? currentSession.json.direction_a : currentSession.json.direction_b;
+
+  const entry = {
+    id: Date.now(),
+    label,
+    type: currentSession.mode === &#39;ideas&#39; ? &#39;Ideas&#39; : &#39;Existing Work&#39;,
+    title: currentSession.json.concept_title || currentSession.concept || currentSession.description || &#39;Concept&#39;,
+    directionTitle: dir.title,
+    date: new Date().toLocaleDateString(&#39;en-US&#39;, { month: &#39;short&#39;, day: &#39;numeric&#39; }),
+    meta: [currentSession.styles, currentSession.purpose].filter(Boolean).join(&#39; · &#39;),
+    session: currentSession
+  };
+
+  savedSessions.unshift(entry);
+
+  btn.classList.add(&#39;saved&#39;);
+  btn.innerHTML = `
+    <svg fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+      <path d=&quot;M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z&quot;/>
+    </svg>
+    Saved
+  `;
+}
+
+// ── SAVED PAGE ──
+function renderSavedPage() {
+  const list = document.getElementById(&#39;savedList&#39;);
+  const empty = document.getElementById(&#39;emptyState&#39;);
+  const count = document.getElementById(&#39;savedCount&#39;);
+
+  if (savedSessions.length === 0) {
+    list.style.display = &#39;none&#39;;
+    empty.style.display = &#39;flex&#39;;
+    if (count) count.textContent = &#39;0 concepts&#39;;
+    return;
+  }
+
+  list.style.display = &#39;flex&#39;;
+  empty.style.display = &#39;none&#39;;
+  if (count) count.textContent = `${savedSessions.length} concept${savedSessions.length !== 1 ? &#39;s&#39; : &#39;&#39;}`;
+
+  list.innerHTML = savedSessions.map(s => `
+    <div class=&quot;saved-card&quot; onclick=&quot;openSavedDetail(${s.id})&quot;>
+      <div class=&quot;saved-card-top&quot;>
+        <div class=&quot;saved-card-info&quot;>
+          <div class=&quot;saved-type&quot;>${s.type} · Direction ${s.label}</div>
+          <div class=&quot;saved-title&quot;>${s.title}</div>
+          <div class=&quot;saved-direction-title&quot;>${s.directionTitle}</div>
+          <div class=&quot;saved-meta&quot;>
+            ${s.date}
+            ${s.meta ? `<span class=&quot;meta-dot&quot;></span>${s.meta}` : &#39;&#39;}
+          </div>
+        </div>
+        <div class=&quot;saved-card-actions&quot;>
+          <button class=&quot;icon-btn&quot; title=&quot;Open&quot;>
+            <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+              <path d=&quot;M9 18l6-6-6-6&quot;/>
+            </svg>
+          </button>
+          <button class=&quot;icon-btn delete&quot; title=&quot;Delete&quot; onclick=&quot;deleteSaved(event, ${s.id})&quot;>
+            <svg fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 24 24&quot;>
+              <path d=&quot;M18 6L6 18M6 6l12 12&quot;/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join(&#39;&#39;);
+}
+
+function deleteSaved(e, id) {
+  e.stopPropagation();
+  const card = e.target.closest(&#39;.saved-card&#39;);
+  card.style.transition = &#39;opacity 0.2s, transform 0.2s&#39;;
+  card.style.opacity = &#39;0&#39;;
+  card.style.transform = &#39;translateX(10px)&#39;;
+  setTimeout(() => {
+    savedSessions = savedSessions.filter(s => s.id !== id);
+    renderSavedPage();
+  }, 200);
+}
+
+// ── SAVED DETAIL ──
+function openSavedDetail(id) {
+  const entry = savedSessions.find(s => s.id === id);
+  if (!entry) return;
+
+  const dir = entry.label === &#39;A&#39;
+    ? entry.session.json.direction_a
+    : entry.session.json.direction_b;
+
+  const content = document.getElementById(&#39;savedDetailContent&#39;);
+  content.innerHTML = `
+    <div class=&quot;detail-header&quot;>
+      <p class=&quot;detail-eyebrow&quot;>${entry.type} · Direction ${entry.label}</p>
+      <h2 class=&quot;detail-title&quot;>${entry.title}</h2>
+      <p class=&quot;detail-date&quot;>${entry.date}${entry.meta ? &#39; · &#39; + entry.meta : &#39;&#39;}</p>
+    </div>
+
+    <div class=&quot;directions-container&quot;>
+      <div class=&quot;direction-block&quot;>
+        <div class=&quot;direction-header&quot;>
+          <div class=&quot;direction-label-wrap&quot;>
+            <span class=&quot;direction-label&quot;>Direction ${entry.label}</span>
+            <span class=&quot;direction-title&quot;>${dir.title}</span>
+          </div>
+        </div>
+
+        <p class=&quot;direction-summary&quot;>${dir.summary}</p>
+
+        <div class=&quot;direction-section&quot;>
+          <div class=&quot;direction-section-label&quot;>Elements</div>
+          ${dir.elements.map(el => `
+            <div class=&quot;element-card&quot;>
+              <div class=&quot;element-header&quot;>
+                <div class=&quot;element-name&quot;>${el.name}</div>
+                <span class=&quot;badge ${el.role === &#39;Primary&#39; ? &#39;primary-el&#39; : &#39;&#39;}&quot;>${el.role}</span>
+              </div>
+              <p class=&quot;element-meaning&quot;>${el.meaning}</p>
+              <p class=&quot;element-visual&quot;>${el.visual_note}</p>
+            </div>
+          `).join(&#39;&#39;)}
+        </div>
+
+        <div class=&quot;direction-section&quot;>
+          <div class=&quot;direction-section-label&quot;>Composition</div>
+          <p class=&quot;direction-body-text&quot;>${dir.composition}</p>
+        </div>
+
+        <div class=&quot;direction-section direction-feeling&quot;>
+          <div class=&quot;direction-section-label&quot;>The feeling</div>
+          <p class=&quot;direction-body-text&quot;>${dir.feeling}</p>
+        </div>
+      </div>
+
+      ${entry.session.mode === &#39;existing&#39; &amp;&amp; entry.session.json.analysis ? `
+        <div class=&quot;analysis-block&quot;>
+          <div class=&quot;analysis-header&quot;>
+            <span class=&quot;direction-label&quot;>Analysis</span>
+            <span class=&quot;direction-title&quot;>${entry.session.json.concept_title}</span>
+          </div>
+          <div class=&quot;analysis-grid&quot;>
+            <div class=&quot;analysis-item&quot;>
+              <div class=&quot;analysis-item-label&quot;>What&#39;s here</div>
+              <p class=&quot;analysis-item-text&quot;>${entry.session.json.analysis.what_is_here}</p>
+            </div>
+            <div class=&quot;analysis-item&quot;>
+              <div class=&quot;analysis-item-label&quot;>Symbolism at work</div>
+              <p class=&quot;analysis-item-text&quot;>${entry.session.json.analysis.symbolism_at_work}</p>
+            </div>
+            <div class=&quot;analysis-item&quot;>
+              <div class=&quot;analysis-item-label&quot;>How it reads</div>
+              <p class=&quot;analysis-item-text&quot;>${entry.session.json.analysis.visual_reading}</p>
+            </div>
+            <div class=&quot;analysis-item&quot;>
+              <div class=&quot;analysis-item-label&quot;>What it needs</div>
+              <p class=&quot;analysis-item-text&quot;>${entry.session.json.analysis.what_it_needs}</p>
+            </div>
+          </div>
+        </div>
+      ` : &#39;&#39;}
+    </div>
+  `;
+
+  // wire up delete button
+  document.getElementById(&#39;deleteDetailBtn&#39;).onclick = () => {
+    savedSessions = savedSessions.filter(s => s.id !== id);
+    showPage(&#39;page-saved&#39;);
+  };
+
+  // hide bottom nav on detail page
+  document.querySelector(&#39;.bottomnav&#39;).style.display = &#39;none&#39;;
+  document.querySelectorAll(&#39;.page&#39;).forEach(p => p.classList.remove(&#39;active&#39;));
+  document.getElementById(&#39;page-saved-detail&#39;).classList.add(&#39;active&#39;);
+  window.scrollTo(0, 0);
+}
+
+// override back btn for saved-detail
+document.addEventListener(&#39;DOMContentLoaded&#39;, () => {
+  // handled via onclick on the back-btn in page-saved-detail
+});
+
+// ── PROFILE ──
+function renderProfile() {
+  const now = new Date();
+  const thisMonth = savedSessions.filter(s => {
+    const d = new Date(s.id);
+    return d.getMonth() === now.getMonth() &amp;&amp; d.getFullYear() === now.getFullYear();
+  }).length;
+
+  const profileSessions = document.getElementById(&#39;profileSessions&#39;);
+  const profileSaved = document.getElementById(&#39;profileSaved&#39;);
+  const profileMonth = document.getElementById(&#39;profileMonth&#39;);
+  if (profileSessions) profileSessions.textContent = sessionCount;
+  if (profileSaved) profileSaved.textContent = savedSessions.length;
+  if (profileMonth) profileMonth.textContent = thisMonth;
+}
+
+// ── GENERATE HANDLER ──
+async function handleGenerate() {
+  const formData = collectForm();
+  if (!formData) return;
+
+  if (formData.mode === &#39;ideas&#39; &amp;&amp; !formData.concept.trim()) {
+    alert(&#39;Please enter a concept or theme first.&#39;);
+    return;
+  }
+  if (formData.mode === &#39;existing&#39; &amp;&amp; !formData.description.trim()) {
+    alert(&#39;Please describe what\&#39;s in your artwork first.&#39;);
+    return;
+  }
+
+  showPage(&#39;page-results&#39;);
+  document.getElementById(&#39;loadingOverlay&#39;).classList.add(&#39;active&#39;);
+
+  try {
+    const prompt = buildPrompt(formData);
+    const isExisting = formData.mode === &#39;existing&#39;;
+    const raw = await callAPI(
+      prompt,
+      isExisting ? uploadedImageBase64 : null,
+      isExisting ? uploadedImageType : null
+    );
+    const json = JSON.parse(raw.replace(/```json|```/g, &#39;&#39;).trim());
+    renderResults(json, formData);
+  } catch (err) {
+    console.error(err);
+    alert(&#39;Something went wrong. Check your API key and try again.&#39;);
+    showPage(formData.mode === &#39;ideas&#39; ? &#39;page-ideas&#39; : &#39;page-existing&#39;);
+  } finally {
+    document.getElementById(&#39;loadingOverlay&#39;).classList.remove(&#39;active&#39;);
+  }
+}
+
+// ── REGENERATE ──
+async function regenerate() {
+  document.getElementById(&#39;editPanel&#39;).classList.remove(&#39;open&#39;);
+  document.getElementById(&#39;editToggle&#39;).classList.remove(&#39;open&#39;);
+  document.getElementById(&#39;loadingOverlay&#39;).classList.add(&#39;active&#39;);
+
+  try {
+    const concept = document.getElementById(&#39;editConcept&#39;)?.value || &#39;&#39;;
+    const symbols = document.getElementById(&#39;editSymbols&#39;)?.value || &#39;&#39;;
+    const notes = document.getElementById(&#39;editNotes&#39;)?.value || &#39;&#39;;
+    const formData = { ...currentSession, concept, symbols, notes };
+    const prompt = buildPrompt(formData);
+    const raw = await callAPI(prompt);
+    const json = JSON.parse(raw.replace(/```json|```/g, &#39;&#39;).trim());
+    renderResults(json, formData);
+  } catch (err) {
+    console.error(err);
+    alert(&#39;Regenerate failed.&#39;);
+  } finally {
+    document.getElementById(&#39;loadingOverlay&#39;).classList.remove(&#39;active&#39;);
+  }
+}
+
+// ── UI HELPERS ──
+function toggleTag(el) { el.classList.toggle(&#39;active&#39;); }
+
+function toggleExclusive(el, group) {
+  document.querySelectorAll(`[onclick*=&quot;${group}&quot;]`).forEach(t => t.classList.remove(&#39;active&#39;));
+  el.classList.add(&#39;active&#39;);
+}
+
+function updateCount(el, countId, max) {
+  const len = el.value.length;
+  document.getElementById(countId).textContent = `${len} / ${max}`;
+  if (len > max) el.value = el.value.substring(0, max);
+}
+
+function handleUpload(input) {
+  if (input.files &amp;&amp; input.files[0]) {
+    const file = input.files[0];
+    uploadedImageType = &#39;image/jpeg&#39;;
+
+    const img = new Image();
+    const reader = new FileReader();
+
+    reader.onload = e => {
+      img.onload = () => {
+        const canvas = document.createElement(&#39;canvas&#39;);
+        const MAX = 1024;
+        let w = img.width;
+        let h = img.height;
+
+        if (w > h &amp;&amp; w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+        else if (h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
+
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext(&#39;2d&#39;).drawImage(img, 0, 0, w, h);
+
+        const resized = canvas.toDataURL(&#39;image/jpeg&#39;, 0.85);
+        uploadedImageBase64 = resized.split(&#39;,&#39;)[1];
+
+        document.getElementById(&#39;previewImg&#39;).src = resized;
+        document.getElementById(&#39;uploadZone&#39;).style.display = &#39;none&#39;;
+        document.getElementById(&#39;previewWrap&#39;).style.display = &#39;block&#39;;
+      };
+      img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+}
+
+function removeUpload() {
+  uploadedImageBase64 = null;
+  uploadedImageType = null;
+  document.getElementById(&#39;previewImg&#39;).src = &#39;&#39;;
+  document.getElementById(&#39;uploadZone&#39;).style.display = &#39;block&#39;;
+  document.getElementById(&#39;previewWrap&#39;).style.display = &#39;none&#39;;
+}
+
+function toggleEdit() {
+  document.getElementById(&#39;editPanel&#39;).classList.toggle(&#39;open&#39;);
+  document.getElementById(&#39;editToggle&#39;).classList.toggle(&#39;open&#39;);
+}
+
+function setTab(el) {
+  document.querySelectorAll(&#39;.filter-tab&#39;).forEach(t => t.classList.remove(&#39;active&#39;));
+  el.classList.add(&#39;active&#39;);
+}
+
+function toggleStyle(el) { el.classList.toggle(&#39;active&#39;); }
+
+// ── ONBOARDING ──
+function completeOnboarding() {
+  const styles = [...document.querySelectorAll(&#39;#onboarding-styles .ob-tag.active&#39;)].map(t => t.dataset.value);
+  const workTypes = [...document.querySelectorAll(&#39;#onboarding-work .ob-tag.active&#39;)].map(t => t.dataset.value);
+  const experience = document.querySelector(&#39;#onboarding-experience .ob-tag.active&#39;)?.dataset.value || &#39;&#39;;
+
+  if (!styles.length) { alert(&#39;Pick at least one style.&#39;); return; }
+  if (!workTypes.length) { alert(&#39;Pick at least one work type.&#39;); return; }
+  if (!experience) { alert(&#39;Select your experience level.&#39;); return; }
+
+  saveProfile({ styles, workTypes, experience });
+  showPage(&#39;page-home&#39;);
+}
+
+function obToggle(el, group) {
+  if (group === &#39;experience&#39;) {
+    document.querySelectorAll(`#${group} .ob-tag`).forEach(t => t.classList.remove(&#39;active&#39;));
+    el.classList.add(&#39;active&#39;);
+  } else {
+    el.classList.toggle(&#39;active&#39;);
+  }
+}
+</script>
+<script>
+/* ── FLASH LAB MOTION ── */
+
+// ════════════════════════════════════════
+// 1. SMOOTH FADE PAGE TRANSITIONS
+// ════════════════════════════════════════
+
+let transitioning = false;
+
+const _origShowPage = window.showPage;
+
+window.showPage = function(pageId) {
+  const current = document.querySelector(&#39;.page.active&#39;);
+  if (!current || current.id === pageId || pageId === &#39;page-splash&#39;) {
+    _origShowPage(pageId);
+    return;
+  }
+  if (transitioning) return;
+  transitioning = true;
+
+  current.style.transition = &#39;opacity 0.18s ease&#39;;
+  current.style.opacity = &#39;0&#39;;
+
+  setTimeout(() => {
+    _origShowPage(pageId);
+    const next = document.getElementById(pageId);
+    if (next) {
+      next.style.opacity = &#39;0&#39;;
+      next.style.transition = &#39;none&#39;;
+      next.offsetHeight;
+      next.style.transition = &#39;opacity 0.22s ease&#39;;
+      next.style.opacity = &#39;1&#39;;
+    }
+    if (current !== next) {
+      current.style.opacity = &#39;&#39;;
+      current.style.transition = &#39;&#39;;
+    }
+    setTimeout(() => {
+      if (next) { next.style.opacity = &#39;&#39;; next.style.transition = &#39;&#39;; }
+      transitioning = false;
+    }, 240);
+  }, 180);
+};
+
+
+// ════════════════════════════════════════
+// 2. INK BLOT RIPPLE ON BUTTONS
+// ════════════════════════════════════════
+
+function createInkRipple(e) {
+  const btn = e.currentTarget;
+  const rect = btn.getBoundingClientRect();
+  const x = (e.clientX || rect.left + rect.width / 2) - rect.left;
+  const y = (e.clientY || rect.top + rect.height / 2) - rect.top;
+
+  const ripple = document.createElement(&#39;span&#39;);
+  ripple.style.cssText = `
+    position:absolute; left:${x}px; top:${y}px;
+    width:0; height:0; transform:translate(-50%,-50%);
+    border-radius:42% 58% 52% 48% / 48% 52% 58% 42%;
+    background:rgba(0,0,0,0.28); pointer-events:none;
+    animation:inkBlot 0.5s ease-out forwards; z-index:0;
+  `;
+  const pos = window.getComputedStyle(btn).position;
+  if (pos === &#39;static&#39;) btn.style.position = &#39;relative&#39;;
+  btn.style.overflow = &#39;hidden&#39;;
+  btn.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 520);
+}
+
+function attachInkRipples() {
+  document.querySelectorAll(
+    &#39;.generate-btn,.splash-cta,.ob-cta,.save-concept-btn,.regenerate-btn,.nav-btn,.action-card,.empty-cta,.back-btn&#39;
+  ).forEach(btn => {
+    if (!btn.dataset.inkAttached) {
+      btn.addEventListener(&#39;click&#39;, createInkRipple);
+      btn.dataset.inkAttached = &#39;true&#39;;
+    }
+  });
+}
+
+new MutationObserver(attachInkRipples).observe(document.body, { childList: true, subtree: true });
+attachInkRipples();
+
+
+// ════════════════════════════════════════
+// 3. CARD SKETCH OVERSHOOT ON ENTER
+// ════════════════════════════════════════
+
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting &amp;&amp; !entry.target.dataset.animated) {
+      entry.target.dataset.animated = &#39;true&#39;;
+      const el = entry.target;
+      el.style.animation = &#39;none&#39;;
+      el.offsetHeight;
+      el.style.animation = &#39;sketchLand 0.38s cubic-bezier(0.34,1.45,0.64,1) both&#39;;
+    }
+  });
+}, { threshold: 0.08 });
+
+function observeCards() {
+  document.querySelectorAll(
+    &#39;.action-card,.saved-card,.direction-block,.analysis-block,.recent-item&#39;
+  ).forEach(card => {
+    if (!card.dataset.observed) {
+      card.dataset.observed = &#39;true&#39;;
+      cardObserver.observe(card);
+    }
+  });
+}
+
+new MutationObserver(observeCards).observe(document.body, { childList: true, subtree: true });
+observeCards();
+
+
+// ════════════════════════════════════════
+// 4. STATIC SPLASH LOGO FADE IN
+// ════════════════════════════════════════
+
+function initSplashLogo() {
+  const mark = document.querySelector(&#39;#page-splash .splash-mark svg&#39;);
+  if (!mark || mark.dataset.inited) return;
+  mark.dataset.inited = &#39;true&#39;;
+  mark.setAttribute(&#39;width&#39;, &#39;48&#39;);
+  mark.setAttribute(&#39;height&#39;, &#39;48&#39;);
+  mark.style.cssText = &#39;display:block;width:48px;height:48px;flex-shrink:0;opacity:0;transition:opacity 0.4s ease 0.15s;&#39;;
+  setTimeout(() => { mark.style.opacity = &#39;1&#39;; }, 50);
+}
+
+
+// ════════════════════════════════════════
+// 5. TYPEWRITE SPLASH HEADLINE
+// ════════════════════════════════════════
+
+function typewriteSplash() {
+  const headline = document.querySelector(&#39;.splash-headline&#39;);
+  if (!headline || headline.dataset.typed) return;
+  headline.dataset.typed = &#39;true&#39;;
+
+  const h = headline.offsetHeight;
+  headline.style.minHeight = h ? h + &#39;px&#39; : &#39;180px&#39;;
+
+  const lines = [
+    { text: &#39;Every concept&#39;, accent: false, delay: 300 },
+    { text: &#39;starts with&#39;,   accent: false, delay: 570 },
+    { text: &#39;a feeling.&#39;,    accent: true,  delay: 800 }
+  ];
+
+  headline.innerHTML = lines.map(({ accent }) =>
+    `<span class=&quot;splash-line&quot; style=&quot;display:block;min-height:1.02em;&quot;>${
+      accent ? &#39;<span class=&quot;splash-accent&quot;></span>&#39; : &#39;&#39;
+    }</span>`
+  ).join(&#39;&#39;);
+
+  const lineEls = headline.querySelectorAll(&#39;.splash-line&#39;);
+
+  lines.forEach(({ text, accent, delay }, idx) => {
+    const container = lineEls[idx];
+    const target = accent ? container.querySelector(&#39;.splash-accent&#39;) : container;
+    let i = 0;
+    setTimeout(() => {
+      const iv = setInterval(() => {
+        target.textContent = text.slice(0, ++i);
+        if (i >= text.length) clearInterval(iv);
+      }, 36 + Math.random() * 16);
+    }, delay);
+  });
+
+  const sub = document.querySelector(&#39;.splash-sub&#39;);
+  const actions = document.querySelector(&#39;.splash-actions&#39;);
+  setTimeout(() => { if (sub) sub.style.opacity = &#39;1&#39;; }, 1500);
+  setTimeout(() => { if (actions) actions.style.opacity = &#39;1&#39;; }, 1700);
+}
+
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+
+const _splashCheck = window.showPage;
+window.showPage = function(pageId) {
+  _splashCheck(pageId);
+  if (pageId === &#39;page-splash&#39;) {
+    requestAnimationFrame(() => { initSplashLogo(); typewriteSplash(); });
+  }
+};
+
+document.addEventListener(&#39;DOMContentLoaded&#39;, () => {
+  setTimeout(() => {
+    if (document.getElementById(&#39;page-splash&#39;)?.classList.contains(&#39;active&#39;)) {
+      initSplashLogo();
+      typewriteSplash();
+    }
+  }, 100);
+});
+</script>
+</body>
+</html>"
+        sandbox="allow-scripts allow-same-origin allow-forms"
+        title="Flash Lab App"
+      ></iframe>
+
+      <div class="home-indicator">
+        <div class="home-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="demo-note">Interact with the app above</p>
+
+</body>
+</html>
